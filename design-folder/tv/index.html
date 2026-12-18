@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping Tabs TV</title>
+<meta name="description" content="This week's design highlights on an old television. Tabs, your anchor, reads you the headlines by theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Inter:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tv.css?v=1">
+</head>
+<body>
+<main class="tv" id="tv">
+ <header class="plate">
+  <span class="rule" aria-hidden="true"></span>
+  <a class="brand" href="../">Keeping Tabs<small>Television · Model KT-26</small></a>
+  <span class="rule" aria-hidden="true"></span>
+ </header>
+
+ <nav class="side left" aria-label="Channels">
+  <p class="lbl">Channels</p>
+  <div id="keys" class="keys"></div>
+ </nav>
+
+ <section class="bay" aria-label="Television screen">
+  <div class="bezel">
+   <div class="screen off" id="screen">
+    <div class="pic" id="pic" aria-live="off">
+     <svg class="sky" id="sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+     <div class="bug"><span class="logo">KT<b>TV</b></span><span id="chName">Guide</span><span class="live"><i></i>Live <span id="clock"></span></span></div>
+     <div class="anchor" id="anchor" aria-hidden="true"></div>
+     <div class="ots" id="ots"></div>
+     <div class="third" id="third"></div>
+     <div class="cap" id="cap" aria-live="polite"></div>
+     <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+    </div>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <div class="glass" aria-hidden="true"></div>
+    <button class="wake" id="wake" type="button"><span>Press to switch on</span></button>
+   </div>
+  </div>
+ </section>
+
+ <aside class="side right" aria-label="Controls">
+  <div class="pw">
+   <button class="power" id="power" type="button" aria-pressed="false" aria-label="Power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+   <span class="led" id="led" aria-hidden="true"></span>
+   <span class="tiny">Power</span>
+  </div>
+  <div class="dialwrap">
+   <div class="dial" id="dial"><div class="ring" id="ring" aria-hidden="true"></div>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Channel dial" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span class="ptr"></span></div>
+   </div>
+   <span class="tiny">Turn to tune</span>
+  </div>
+  <div class="lcd" id="lcd" aria-hidden="true">CH 00 · OFF</div>
+  <div class="trans">
+   <button type="button" id="prev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button>
+   <button type="button" id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M7 5l12 7-12 7z"/></svg></button>
+   <button type="button" id="next" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+  </div>
+  <a class="more" id="more" href="#" target="_blank" rel="noopener" aria-disabled="true">Read more<span>↗</span></a>
+  <button class="snd" id="snd" type="button" aria-pressed="true"><span class="dot"></span><span id="sndT">Sound on</span></button>
+  <div class="grille" aria-hidden="true"></div>
+ </aside>
+</main>
+<script src="../art.js?v=1"></script>
+<script src="tv.js?v=1"></script>
+</body>
+</html>
