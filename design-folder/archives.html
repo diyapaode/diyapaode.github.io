@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design folder archives</title>
+<meta name="claude:search" content="A weekly design and UX newsletter website. This is the archives page: every past weekly issue, filterable by theme tabs, a week timeline, region, format, source and search. It is drawn like a hand-inked newspaper illustration: black ink lines, halftone dot shadows and a single lime-yellow accent on off-white paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ast" viewBox="0 0 40 40"><path d="M20 4v32M6 12l28 16M6 28l28-16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+ <symbol id="sv" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="wrap">
+ <div class="minimast">
+  <div class="sheet small"><div class="mast"><p class="h1s">The Design Folder</p></div><p class="pub" id="pub">Archives</p><nav aria-label="Sections"><ul class="navtabs"><li><a href="index.html">This week</a></li><li><a href="index.html#events">Conferences</a></li><li><a href="archives.html" aria-current="page">Archives</a></li></ul></nav></div>
+ </div>
+</header>
+<main>
+ <section id="archive" class="wrap" style="margin-top:10px">
+  <div class="intro" style="margin-bottom:30px">
+   <h2>Archives</h2>
+   <p>Every past issue, kept on file. Pick a theme tab, or narrow it down by week, region, format or source.</p>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Theme"></div>
+  <div class="drawer">
+   <div class="filters">
+    <label for="fWeek">Week
+     <select id="fWeek"></select></label>
+    <label for="fRegion">Region
+     <select id="fRegion"><option value="">UK and global</option><option>UK</option><option>Global</option></select></label>
+    <label for="fFormat">Format
+     <select id="fFormat"></select></label>
+    <label for="fSource">Source
+     <select id="fSource"></select></label>
+    <label for="fQ">Search
+     <input type="search" id="fQ" placeholder="Figma, typefaces, accessibility…"></label>
+   </div>
+   <div class="toggles">
+    <button type="button" id="fSaved" aria-pressed="false">Only my saved notes</button>
+    <button type="button" id="fReset">Clear filters</button>
+   </div>
+   <div class="timeline" id="timeline" role="group" aria-label="Timeline"></div>
+   <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div class="weeks" id="weeks"></div>
+ </section>
+</main>
+<footer id="about">
+ <div class="wrap">
+  <div><h2>The Design Folder</h2><p>A weekly file of design and UX news.</p></div>
+  <div><p>Notes are added every weekday morning. Each one is a short summary with a link to the original story, so the reporting and credit stay with the source.</p></div>
+  <div><p>The current issue runs from Monday 8:00 to the following Monday 7:59, UK time. Star a note to save it and find it later in the archive. Saved notes stay in your own browser.</p></div>
+ </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
