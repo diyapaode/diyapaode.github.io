@@ -423,3 +423,32 @@ header,header .scene,header .paper,header .sheet,header .minimast{max-width:none
 .mblock .sub0{margin:0;font:400 clamp(11px,1vw,14px)/1.35 Inter,sans-serif!important;font-style:normal!important}
 .mtitle{flex:1 1 0;min-width:0;text-align:center}
 @media(max-width:700px){.mast{flex-direction:column;align-items:stretch;gap:6px;text-align:center}.mblock{flex:none;border-right:0;padding:0}.mtitle{flex:none}}
+/* ===== hover: the folder opens in place; folders above it ride up with it ===== */
+.ovclip{display:none!important}
+.stack.collapsed .fold{--lift:0px;--grow:0px;transform:translateY(var(--lift));transition:transform .5s cubic-bezier(.2,.9,.25,1.04),padding-bottom .5s cubic-bezier(.2,.9,.25,1.04),margin-bottom .5s cubic-bezier(.2,.9,.25,1.04)}
+.stack.collapsed .fold.on{padding-bottom:calc(50px + var(--grow))!important;margin-bottom:calc(0px - var(--grow))}
+.stack.collapsed .fold.on:last-child{padding-bottom:calc(10px + var(--grow))!important}
+.stack.collapsed .fold.on>.ftab{opacity:1!important}
+.stack.collapsed.peeking .fold{box-shadow:0 -10px 24px -18px #0006}
+.pk{display:none}
+.stack.collapsed .fold .pk{display:block;position:absolute;left:0;right:0;top:14px;height:0;overflow:hidden;padding:0 max(4vw,16px);opacity:0;transition:opacity .25s}
+.stack.collapsed .fold.on .pk{opacity:1;transition:opacity .3s .12s}
+.pkb{height:100%;overflow:auto;padding:6px 10px 10px 2px}
+.pkb .files{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.pk .file{transform:none!important;opacity:1!important}
+.pkx{position:absolute;top:6px;right:max(4vw,16px);z-index:2;width:44px;height:44px;border:2px solid #111;border-radius:50%;background:#fffdf6;font:400 26px/1 Inter,sans-serif;cursor:pointer;color:#111}
+.pkx:hover{background:#111;color:#fff}
+.pkb{padding-right:60px}
+@media (prefers-reduced-motion:reduce){.stack.collapsed .fold{transition:none}}
+/* title left, tagline + subhead in a black box on the right */
+.mtitle{text-align:left}
+.mblock{border-right:0;padding:12px 16px;background:#111;color:#f3efe4;border-radius:2px}
+.mblock .kick0{color:#f3efe4}
+.mblock .sub0{color:#e9e4d6}
+@media(max-width:700px){.mblock{padding:10px 12px}}
+/* quote removed from the home page */
+.home .qotw{display:none!important}
+/* the last folder must not change size on hover (it was jumping 40px) */
+.home:not(.open) .stack.collapsed .fold:last-child,.home:not(.open) .stack.collapsed .fold:last-child:hover,.home:not(.open) .stack.collapsed .fold:last-child:focus-within{padding-bottom:10px!important}
+.mblock{flex-basis:clamp(170px,19vw,280px)}
+@media(max-width:700px){.mblock{flex:none!important;flex-basis:auto!important;text-align:left}.mast{text-align:left}}
