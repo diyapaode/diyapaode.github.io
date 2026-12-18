@@ -164,3 +164,60 @@ header{padding-bottom:clamp(24px,4vw,50px)}
 .doodle.d1{display:none}.d2{top:-4px}
 @media(max-width:720px){.d2{top:-2px;width:64px}}
 main{padding-top:clamp(10px,2vw,24px)}
+
+/* ===== overlapping theme folders with illustrated files ===== */
+.intro{margin-bottom:24px}
+.hint{flex-basis:100%;font:600 14px Inter,sans-serif;color:var(--ink)!important;margin:0}
+.stack{padding-top:58px}
+.fold{position:relative;background:var(--c) var(--grain);border:2.5px solid #111;border-radius:4px 10px 4px 4px;padding:26px clamp(14px,3vw,30px) 92px;margin-top:-44px;box-shadow:0 -4px 0 #0000001f;transition:padding .45s ease}
+.fold:first-child{margin-top:0}
+.fold:last-child{padding-bottom:30px}
+.ftab{position:absolute;top:-47px;left:calc(var(--x)*1%);margin:0;max-width:calc(100% - var(--x)*1%);}
+.fbtn{display:flex;gap:10px;align-items:center;height:49px;padding:0 22px;background:var(--c) var(--grain);border:2.5px solid #111;border-bottom:0;border-radius:14px 14px 0 0;font:700 15px/1.2 Inter,sans-serif;color:#111;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fbtn span{font-weight:600;font-size:13px;background:#fffdf6;border:2px solid #111;border-radius:99px;padding:0 8px;line-height:1.5}
+.dk .fbtn{color:#fff}
+.fbtn:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s ease}
+.fin{overflow:hidden;min-height:0;padding:4px 10px 10px 2px;margin:-4px -10px -10px -2px}
+.stack.collapsed .fold{padding-top:12px;padding-bottom:62px}
+.stack.collapsed .fold:last-child{padding-bottom:16px}
+.stack.collapsed .fold>.fwrap{grid-template-rows:0fr}
+.stack.collapsed .fold:hover,.stack.collapsed .fold:focus-within{padding-top:26px;padding-bottom:92px}
+.stack.collapsed .fold:hover>.fwrap,.stack.collapsed .fold:focus-within>.fwrap{grid-template-rows:1fr}
+.stack.collapsed{cursor:pointer}
+
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+.file{background:#fffdf6;border:2.5px solid #111;display:flex;flex-direction:column;box-shadow:5px 5px 0 #111;color:#111}
+.art{aspect-ratio:5/3;background:radial-gradient(circle,#00000024 1.1px,transparent 1.6px) 0 0/7px 7px,#f2eee3;border-bottom:2.5px solid #111;display:grid;place-items:center;overflow:hidden}
+.art svg{width:88%;height:auto;display:block}
+.fbody{padding:14px 16px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kick{font:600 12.5px/1.4 Inter,sans-serif;margin:0;color:#4a4a46}
+.file h3{font:700 19px/1.25 "Libre Caslon Text",Georgia,serif;margin:0}
+.file .s{margin:0;font-size:15px;line-height:1.5}
+.file .hl{border-top:1.5px dashed #111;padding-top:8px}
+.fmeta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;font:700 13.5px Inter,sans-serif}
+.fmeta a{text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 100%/100% 3px no-repeat;transition:background-size .2s}
+.fmeta a:hover{background-size:100% 100%}
+.file .save{margin-right:-8px}
+.pic{display:grid!important;place-items:center;background:radial-gradient(circle,#00000026 1.2px,transparent 1.7px) 0 0/8px 8px,#f2eee3;border:2.5px solid #111;aspect-ratio:5/3!important}
+.pic svg{width:90%}
+
+/* tabs never move: colour only */
+.navtabs a,.navtabs a:hover,.navtabs a:focus-visible,.navtabs a[aria-current=page],.tabs button,.tabs button:hover,.tabs button:focus-visible,.tabs button[aria-pressed=true],.tabs button:active{transform:none!important;transition:background-color .15s}
+.navtabs a:hover{background:var(--lime)}
+.tabs button{background:var(--c,#fffdf6)!important;margin-left:-18px;padding:10px 26px 10px 30px}
+.tabs button.dk{color:#fff}
+.tabs button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tabs button:hover::after{display:none}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 -5px 0 #111}
+.tabs{padding-left:20px}
+@media (prefers-reduced-motion:reduce){.fold,.fwrap{transition:none}}
+.fbtn span{color:#111}
+.intro .hint{max-width:none;flex-basis:100%}
+.fin{transition:visibility 0s .5s}
+.stack.collapsed .fold>.fwrap>.fin{visibility:hidden;padding:0;margin:0}
+.stack.collapsed .fold:hover>.fwrap>.fin,.stack.collapsed .fold:focus-within>.fwrap>.fin{visibility:visible;padding:4px 10px 10px 2px;margin:-4px -10px -10px -2px;transition:visibility 0s}
+.tabs{padding-left:30px}
+.tabs button{margin-left:-30px!important;padding:10px 24px 10px 42px!important;box-shadow:-4px 0 6px -3px #0004}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 -5px 0 #111,-4px 0 6px -3px #0004}
+@media(max-width:600px){.ftab{left:calc(var(--x)*.45%)}.fbtn{padding:0 14px;font-size:14px}}

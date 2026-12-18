@@ -41,20 +41,7 @@
     <p class="pub" id="pub">This week's edition</p>
     <nav aria-label="Sections"><ul class="navtabs"><li><a href="index.html" aria-current="page">This week</a></li><li><a href="index.html#events">Conferences</a></li><li><a href="archives.html">Archives</a></li></ul></nav>
     <div class="front">
-     <svg class="pic" viewBox="0 0 300 300" role="img" aria-label="Ink drawing of an open folder spilling out news pages, with a magnifying glass">
-      <rect width="300" height="300" fill="#111"/>
-      <g fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-       <path d="M58 118l112-28 26 98-112 28z" fill="#f3f1ea"/>
-       <path d="M80 126l58-15M84 142l70-18M88 158l50-13" />
-       <path d="M44 150h70l14-18h112l-20 128H40z" fill="var(--lime)"/>
-       <path d="M40 260l18-96h182" />
-      </g>
-      <g stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="196" cy="118" r="30" fill="#f3f1ea"/><path d="M218 140l30 30" stroke-width="12"/></g>
-      <path d="M184 108c6-6 14-6 20 0" stroke="#111" stroke-width="3" fill="none"/>
-      <g stroke="var(--lime)" stroke-width="4" stroke-linecap="round"><path d="M34 52l14 12M54 36l6 18M262 58l-14 12M276 98h-18"/></g>
-      <use href="#ast" x="244" y="198" width="26" height="26" color="var(--lime)"/>
-      <use href="#ast" x="28" y="80" width="18" height="18" color="#f3f1ea"/>
-     </svg>
+     <div class="pic" id="leadPic"></div>
      <div class="lead">
       <span id="leadKicker">Lead story</span>
       <h2 id="leadTitle">This week in design</h2>
@@ -72,18 +59,11 @@
   <div class="intro">
    <h2 id="weekTitle">This week</h2>
    <p>Everything filed since Monday 8:00. <span id="next">A new issue opens every Monday at 8:00 UK time.</span> This week then moves into the <a href="archives.html">archives</a>.</p>
+   <p class="hint" id="hint">Hover over a folder to peek inside, or click to open them all.</p>
   </div>
   <div id="week"><p class="empty">Loading this week's news…</p></div>
  </section>
 
- <section id="events" class="wrap">
-  <article class="folder hot" style="margin-top:100px">
-   <span class="tab">Conferences to tune into</span>
-   <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><use href="#ast"/></svg>
-   <p style="margin:0 0 20px;max-width:44em">Upcoming events you can watch from home or go to, with highlights added once they have happened.</p>
-   <div class="evs" id="evs"></div>
-  </article>
- </section>
 
 </main>
 
@@ -95,6 +75,7 @@
  </div>
 </footer>
 
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

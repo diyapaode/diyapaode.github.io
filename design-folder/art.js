@@ -1,0 +1,30 @@
+/* Ink illustrations for story files. Each is drawn in a 200x120 box: black ink, white paper, and the folder's pop colour (currentColor). */
+window.ART=(()=>{
+const K='stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+const W='fill="#fffdf6"',C='fill="currentColor"',B='fill="#111"',N='fill="none"';
+const a={
+type:`<rect x="34" y="20" width="132" height="84" rx="6" ${W} ${K}/><text x="58" y="88" font-family="Georgia,serif" font-size="66" font-weight="700" fill="#111">A</text><text x="104" y="88" font-family="Georgia,serif" font-size="58" font-style="italic" ${C} stroke="#111" stroke-width="2">a</text><path d="M44 96h112" ${K}/><path d="M150 30l10 10" ${K}/>`,
+star:`<g ${K}><path d="M100 10l14 34 36-6-24 28 24 28-36-6-14 34-14-34-36 6 24-28-24-28 36 6z" ${C}/><circle cx="100" cy="64" r="16" ${W}/></g><g fill="#111"><circle cx="40" cy="22" r="4"/><circle cx="164" cy="98" r="4"/><circle cx="168" cy="26" r="3"/></g>`,
+museum:`<g ${K}><path d="M40 46l60-30 60 30z" ${C}/><rect x="44" y="46" width="112" height="10" ${W}/><path d="M58 56v38M82 56v38M118 56v38M142 56v38" stroke-width="8"/><path d="M36 98h128" stroke-width="6"/></g>`,
+trophy:`<g ${K}><path d="M74 18h52v30c0 18-12 28-26 28s-26-10-26-28z" ${C}/><path d="M74 28H58c0 16 8 24 18 24M126 28h16c0 16-8 24-18 24" ${N}/><path d="M100 76v14M80 104h40l-6-14H86z" ${W}/></g><path d="M38 30l6 6M36 50h8M162 30l-6 6M164 50h-8" ${K}/>`,
+chart:`<g ${K}><rect x="30" y="20" width="110" height="80" ${W}/><path d="M48 86V64M70 86V48M92 86V58M114 86V36" stroke-width="10"/><circle cx="140" cy="70" r="24" ${C}/><circle cx="140" cy="70" r="12" ${W}/><path d="M156 88l18 18" stroke-width="9"/></g>`,
+chat:`<g ${K}><path d="M24 24h96v46H70l-20 16V70H24z" ${W}/><path d="M86 52h92v42h-18v14l-18-14H86z" ${C}/><path d="M40 40h60M40 54h40M102 70h56M102 82h36"/></g><path d="M160 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" ${B}/>`,
+ai:`<g ${K}><rect x="42" y="24" width="116" height="76" rx="10" ${W}/><path d="M42 40h116"/><circle cx="54" cy="32" r="2" ${B}/><circle cx="64" cy="32" r="2" ${B}/></g><path d="M100 50l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" ${C} ${K}/><path d="M138 54l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" ${B}/>`,
+bag:`<g ${K}><path d="M64 42h72l8 62H56z" ${C}/><path d="M80 52V36c0-14 40-14 40 0v16" ${N}/><path d="M86 78l10 10 20-22" stroke-width="6"/></g><text x="146" y="40" font-family="Inter,sans-serif" font-weight="700" font-size="20" fill="#111">AI?</text>`,
+cursor:`<g ${K}><rect x="24" y="18" width="122" height="84" rx="6" ${W}/><rect x="36" y="34" width="44" height="30" ${C}/><path d="M92 36h40M92 48h30M36 76h96M36 88h70"/><path d="M134 62l34 14-14 6 10 16-8 4-10-16-12 10z" ${B}/></g>`,
+toggle:`<g ${K}><rect x="34" y="34" width="132" height="54" rx="27" ${W}/><circle cx="61" cy="61" r="20" ${C}/></g><text x="98" y="70" font-family="Inter,sans-serif" font-weight="700" font-size="24" fill="#111">OFF</text><path d="M162 22l-8 8M172 38h-10" ${K}/>`,
+book:`<g ${K}><path d="M100 30c-20-12-48-12-68-4v72c20-8 48-8 68 4z" ${W}/><path d="M100 30c20-12 48-12 68-4v72c-20-8-48-8-68 4z" ${C}/><path d="M100 30v72"/><path d="M46 46c14-4 28-4 40 2M46 62c14-4 28-4 40 2M46 78c14-4 28-4 40 2"/></g>`,
+pencil:`<g ${K}><path d="M34 96c20-30 50-6 70-26s34-34 62-34" ${N} stroke-dasharray="2 10"/><path d="M58 98l84-70 16 18-84 70-22 6z" ${C}/><path d="M142 28l16 18" /><path d="M56 108l4-14 10 10z" ${B}/></g>`,
+city:`<g ${K}><path d="M20 84h30V50h18v34h12V34h24v50h14V58h22v26h40" ${W}/><path d="M14 100c30-14 50 14 86 0s56-14 86 0" ${C} /><path d="M14 100c30-14 50 14 86 0s56-14 86 0" ${N}/></g><text x="84" y="76" font-family="Georgia,serif" font-weight="700" font-size="30" fill="#111">B</text>`,
+flow:`<g ${K}><rect x="18" y="28" width="44" height="40" ${C} transform="rotate(-5 40 48)"/><rect x="80" y="44" width="44" height="40" ${W} transform="rotate(4 102 64)"/><rect x="142" y="26" width="44" height="40" ${C} transform="rotate(-3 164 46)"/><path d="M62 52c8 0 12 4 16 10M124 60c6-6 10-10 16-14" ${N}/></g><path d="M74 60l6 4-6 4M136 44l6 0-2 6" ${K}/>`,
+people:`<g ${K}><circle cx="76" cy="40" r="16" ${C}/><path d="M44 104c0-26 14-40 32-40s32 14 32 40z" ${W}/><circle cx="132" cy="46" r="14" ${W}/><path d="M106 104c0-22 12-34 26-34s26 12 26 34z" ${C}/></g><path d="M150 18h20M160 8v20" ${K}/>`,
+doc:`<g ${K}><path d="M56 14h68l24 24v70H56z" ${W}/><path d="M124 14v24h24" ${C}/><path d="M70 52h62M70 66h62M70 80h40"/></g><text x="66" y="104" font-family="ui-monospace,monospace" font-weight="700" font-size="14" fill="#111">ux.md</text>`,
+tv:`<g ${K}><rect x="40" y="22" width="120" height="76" rx="12" ${W}/><rect x="54" y="34" width="70" height="52" rx="6" ${C}/><circle cx="142" cy="44" r="6"/><circle cx="142" cy="66" r="6"/><path d="M70 110l14-12M130 110l-14-12"/></g><path d="M64 48h30M64 60h20" ${K}/>`,
+clock:`<g ${K}><circle cx="100" cy="62" r="44" ${C}/><circle cx="100" cy="62" r="34" ${W}/><path d="M100 40v22l16 10"/><path d="M76 14l-14 10M124 14l14 10"/></g><text x="150" y="108" font-family="Inter,sans-serif" font-weight="700" font-size="20" fill="#111">+20h</text>`,
+check:`<g ${K}><rect x="52" y="14" width="96" height="96" rx="6" ${W}/><rect x="80" y="8" width="40" height="14" rx="4" ${C}/><path d="M66 44l6 6 12-12M66 70l6 6 12-12M66 96l6 6 12-12" stroke-width="5"/><path d="M96 46h38M96 72h38M96 98h26"/></g>`,
+calendar:`<g ${K}><rect x="44" y="22" width="112" height="86" rx="6" ${W}/><path d="M44 22h112v22H44z" ${C}/><path d="M72 14v18M128 14v18"/><path d="M62 60h16M92 60h16M122 60h16M62 82h16M92 82h16"/></g><circle cx="130" cy="88" r="14" ${N} stroke="#111" stroke-width="4"/>`,
+folder:`<g ${K}><path d="M40 98V34h40l10 10h70v54z" ${C}/><path d="M58 50h70l-6-20H64z" ${W}/><path d="M40 98l12-40h120l-12 40z" ${W}/></g>`
+};
+const byTheme={'Branding and identity':'type','UX research':'chart','AI and tools':'ai','Practitioner process':'flow','Industry and careers':'people','Spaces and exhibitions':'museum','Illustration and craft':'pencil'};
+return(name,theme,label)=>`<svg viewBox="0 0 200 120" role="img" aria-label="${label||''}">${a[name]||a[byTheme[theme]]||a.folder}</svg>`;
+})();

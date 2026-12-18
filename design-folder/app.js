@@ -1,12 +1,15 @@
 
 {
-const SECTIONS=[
- {k:'uk',label:'UK'},
- {k:'global',label:'Global',r:1},
- {k:'research',label:'UX research and practice',hot:1},
- {k:'process',label:'How practitioners work',r:1}
+const THEMES=[
+ ['Branding and identity','#ff5fa2'],
+ ['AI and tools','#dcec3a'],
+ ['UX research','#3d5afe',1],
+ ['Practitioner process','#ff7a1a'],
+ ['Industry and careers','#1fc8a9'],
+ ['Spaces and exhibitions','#a26bff',1],
+ ['Illustration and craft','#ffd21f']
 ];
-const THEMES=['Branding and identity','UX research','AI and tools','Practitioner process','Industry and careers','Spaces and exhibitions','Illustration and craft'];
+const COL=Object.fromEntries(THEMES.map(t=>[t[0],t[1]]));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'#';
@@ -29,33 +32,37 @@ let saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem('df-saved')||'[]'))}catch(e){}
 const store=()=>{try{localStorage.setItem('df-saved',JSON.stringify([...saved]))}catch(e){}};
 
-const card=it=>`<div class="item"><div><h3>${esc(it.title)}</h3><p>${esc(it.summary)}</p></div>
-<button class="save" type="button" data-id="${esc(it.id)}" aria-pressed="${saved.has(it.id)}" aria-label="Save ${esc(it.title)}"><svg fill="none"><use href="#sv"/></svg></button>
-<div class="meta"><span>${esc(nice(it.date,1))}</span><span class="chip">${esc(it.theme)}</span><span>${esc(it.format)}</span><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">Read on ${esc(it.source)} →</a></div></div>`;
+const card=(it,wk)=>`<article class="file">
+<div class="art" style="color:${COL[it.theme]||'#dcec3a'}">${ART(it.art,it.theme,esc(it.title))}</div>
+<div class="fbody"><p class="kick">${esc(nice(it.date,1))} · ${esc(it.region)} · ${esc(it.format)}</p>
+<h3>${esc(it.title)}</h3><p class="s">${esc(it.summary)}</p>
+<div class="fmeta"><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">Read on ${esc(it.source)} →</a>
+<button class="save" type="button" data-id="${esc(it.id)}" aria-pressed="${saved.has(it.id)}" aria-label="Save ${esc(it.title)}"><svg fill="none"><use href="#sv"/></svg></button></div></div></article>`;
 
-const folder=(label,right,hot,inner,mark)=>`<article class="folder${right?' r':''}${hot?' hot':''}"><span class="tab">${esc(label)}</span>${mark?'<svg class="star" viewBox="0 0 40 40" aria-hidden="true"><use href="#ast"/></svg>':''}${inner}</article>`;
+const XS=[2,30,14,44,8,36,22,50];
+const stack=(folds,cls)=>`<div class="stack${cls?' '+cls:''}">${folds.map((f,i)=>`<section class="fold${f.dark?' dk':''}"${f.id?` id="${f.id}"`:''} style="--c:${f.color};--x:${XS[i%XS.length]};z-index:${i+1}"><h3 class="ftab"><button type="button" class="fbtn">${esc(f.label)} <span>${f.count}</span></button></h3><div class="fwrap"><div class="fin">${f.inner}</div></div></section>`).join('')}</div>`;
 
-let ITEMS=[],ARCH=[],state={theme:'',week:'',region:'',format:'',source:'',q:'',saved:false};
+const themeFolds=items=>THEMES.map(([t,c,d])=>{const l=items.filter(x=>x.theme==t).sort((a,b)=>b.date.localeCompare(a.date));return l.length?{label:t,color:c,dark:d,count:l.length,inner:`<div class="files">${l.map(x=>card(x)).join('')}</div>`}:null}).filter(Boolean);
 
-function renderWeek(items,wk){
- const yr=parse(wk).getUTCFullYear();
- $('weekTitle').textContent='This week, '+weekLabel(wk);
- $('next').textContent='The next issue opens on Monday '+nice(add(wk,7))+' at 8:00 UK time.';
- const lead=items.find(x=>x.lead)||[...items].sort((a,b)=>b.date.localeCompare(a.date))[0];
- if(lead){$('leadKicker').textContent=lead.theme+' · '+nice(lead.date,1);$('leadTitle').textContent=lead.title;$('leadSum').textContent=lead.summary;$('leadLink').href=safeUrl(lead.url);$('leadLink').textContent='Read on '+lead.source+' →'}
- $('week').innerHTML=SECTIONS.map((s,i)=>{
-  const list=items.filter(x=>x.section==s.k).sort((a,b)=>b.date.localeCompare(a.date));
-  const inner=list.length?`<div class="cols">${list.map(card).join('')}</div>`:'<p class="empty">Nothing filed here yet this week.</p>';
-  return folder(s.label,s.r,s.hot,inner,i%2==0);
- }).join('');
-}
+let openAll=false,ITEMS=[],ARCH=[],EVENTS=[],state={theme:'',week:'',region:'',format:'',source:'',q:'',saved:false};
 
-function renderEvents(evs,n){
+function eventsFold(evs,n){
  const up=evs.filter(e=>e.end>=n.date).sort((a,b)=>a.start.localeCompare(b.start));
  const past=evs.filter(e=>e.end<n.date&&e.highlights).sort((a,b)=>b.end.localeCompare(a.end));
  const dt=e=>e.dateText||(e.start==e.end?nice(e.start):parse(e.start).getUTCMonth()==parse(e.end).getUTCMonth()?parse(e.start).getUTCDate()+'–'+nice(e.end):nice(e.start)+' – '+nice(e.end));
- const one=(e,p)=>`<div class="ev"><span class="d">${esc(dt(e))} ${esc(e.start.slice(0,4))}</span><h3>${esc(e.name)}</h3><div class="tags"><span class="chip">${esc(e.mode)}</span><span class="chip">${esc(e.cost)}</span></div><p>${esc(e.about)}</p>${p?`<p class="hl"><b>Highlights:</b> ${esc(e.highlights)}</p>`:''}<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${p?'Watch back':'Details and registration'} →</a></div>`;
- $('evs').innerHTML=up.map(e=>one(e)).join('')+past.map(e=>one(e,1)).join('')||'<p class="empty">No conferences listed right now.</p>';
+ const one=(e,p)=>`<article class="file ev"><div class="art" style="color:#ff3b30">${ART('calendar')}</div><div class="fbody"><p class="kick">${esc(dt(e))} ${esc(e.start.slice(0,4))} · ${esc(e.mode)} · ${esc(e.cost)}</p><h3>${esc(e.name)}</h3><p class="s">${esc(e.about)}</p>${p?`<p class="s hl"><b>Highlights:</b> ${esc(e.highlights)}</p>`:''}<div class="fmeta"><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${p?'Watch back':'Details and registration'} →</a></div></div></article>`;
+ const all=up.map(e=>one(e)).join('')+past.map(e=>one(e,1)).join('');
+ return {id:'events',label:'Conferences to tune into',color:'#ff3b30',dark:1,count:up.length+past.length,inner:`<div class="files">${all||'<p class="empty">No conferences listed right now.</p>'}</div>`};
+}
+
+function renderWeek(items,wk,n){
+ $('weekTitle').textContent='This week, '+weekLabel(wk);
+ $('next').textContent='The next issue opens on Monday '+nice(add(wk,7))+' at 8:00 UK time.';
+ const lead=items.find(x=>x.lead)||[...items].sort((a,b)=>b.date.localeCompare(a.date))[0];
+ if(lead){$('leadKicker').textContent=lead.theme+' · '+nice(lead.date,1);$('leadTitle').textContent=lead.title;$('leadSum').textContent=lead.summary;$('leadLink').href=safeUrl(lead.url);$('leadLink').textContent='Read on '+lead.source+' →';$('leadPic').style.color=COL[lead.theme]||'#dcec3a';$('leadPic').innerHTML=ART(lead.art,lead.theme,esc(lead.title))}
+ const folds=themeFolds(items);folds.push(eventsFold(EVENTS,n));
+ const cls=openAll?'':'collapsed';
+ $('week').innerHTML=items.length?stack(folds,cls):'<p class="empty">Nothing filed yet this week. The first notes land at 8:00.</p>'+stack([eventsFold(EVENTS,n)],cls);
 }
 
 function opts(id,vals,all){$(id).innerHTML=`<option value="">${esc(all)}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}
@@ -67,7 +74,7 @@ function setupArchive(){
  opts('fSource',[...new Set(ARCH.map(x=>x.source))].sort(),'All sources');
  const max=Math.max(1,...weeks.map(w=>ARCH.filter(x=>monday(x.date)==w).length));
  $('timeline').innerHTML=weeks.map(w=>{const c=ARCH.filter(x=>monday(x.date)==w).length;return`<button type="button" data-w="${esc(w)}" aria-pressed="false"><b>${esc(nice(w))}</b>${c} note${c==1?'':'s'}<i style="width:${Math.round(c/max*100)}%"></i></button>`}).join('');
- $('tabs').innerHTML=['',...THEMES].map((t,i)=>`<button type="button" data-t="${esc(t)}" aria-pressed="${!t}" style="z-index:${10-i}">${esc(t||'All themes')}</button>`).join('');
+ $('tabs').innerHTML=[['','#fffdf6'],...THEMES].map(([t,c,d],i)=>`<button type="button" data-t="${esc(t)}" aria-pressed="${!t}" class="${d?'dk':''}" style="--c:${c};z-index:${10-i}">${esc(t||'All themes')}</button>`).join('');
 }
 
 function match(x){
@@ -81,12 +88,15 @@ function renderArchive(){
  document.querySelectorAll('#timeline button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==state.week));
  $('fSaved').setAttribute('aria-pressed',state.saved);
  $('count').textContent=ARCH.length?`${rows.length} of ${ARCH.length} archived notes`:'The archive starts filling up once this week closes.';
- const weeks=[...new Set(rows.map(x=>monday(x.date)))];
- $('weeks').innerHTML=weeks.map((w,i)=>folder('Week of '+nice(w)+' '+w.slice(0,4),i%2,0,`<div class="cols">${rows.filter(x=>monday(x.date)==w).map(card).join('')}</div>`,i%2==0)).join('')||(ARCH.length?'<p class="empty" style="margin-top:30px">No notes match these filters. Try clearing one.</p>':'');
+ $('weeks').innerHTML=rows.length?stack(themeFolds(rows)):(ARCH.length?'<p class="empty" style="margin-top:30px">No notes match these filters. Try clearing one.</p>':'');
  try{localStorage.setItem('df-filters',JSON.stringify({...state,q:''}))}catch(e){}
 }
 
+const setOpen=v=>{openAll=v;const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
+let wentDown=false;
+addEventListener('scroll',()=>{if(!$('week'))return;const hb=document.querySelector('header').offsetHeight;if(scrollY>hb)wentDown=true;if(wentDown&&scrollY<40){wentDown=false;setOpen(false)}},{passive:true});
 document.addEventListener('click',e=>{
+ if(!openAll&&e.target.closest('#week .stack')){setOpen(true);if(e.target.closest('.fbtn'))return}
  const s=e.target.closest('.save');
  if(s){const id=s.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);store();document.querySelectorAll(`.save[data-id="${CSS.escape(id)}"]`).forEach(b=>b.setAttribute('aria-pressed',saved.has(id)));if(state.saved)renderArchive();return}
  const t=e.target.closest('#tabs button');if(t){state.theme=t.dataset.t;renderArchive();return}
@@ -106,8 +116,8 @@ function draw(DATA){
  ARCH=ITEMS.filter(x=>monday(x.date)<WK);
  const latest=ITEMS.map(x=>x.date).sort().pop();
  if(latest&&$('pub')){const d=parse(latest);$('pub').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
- if($('week'))renderWeek(ITEMS.filter(x=>monday(x.date)==WK),WK);
- if($('evs'))renderEvents(DATA.events||[],n);
+ EVENTS=DATA.events||[];
+ if($('week'))renderWeek(ITEMS.filter(x=>monday(x.date)==WK),WK,n);
  if(!$('weeks'))return;
  setupArchive();
  try{const f=JSON.parse(localStorage.getItem('df-filters')||'null');if(f){Object.assign(state,f,{q:''});[['fWeek','week'],['fRegion','region'],['fFormat','format'],['fSource','source']].forEach(([i,k])=>{$(i).value=state[k];if($(i).value!==state[k])state[k]=''})}}catch(e){}
@@ -115,6 +125,7 @@ function draw(DATA){
 }
 fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(DATA=>{
  draw(DATA);
+ if($('week'))setOpen(openAll);
  /* if the page is left open over Monday 8:00, roll the issue over by itself */
  setInterval(()=>{const n=now();if(currentWeek(n)!=WK)draw(DATA)},60000);
 }).catch(()=>{($('week')||$('weeks')).innerHTML='<p class="empty">The news file did not load. Refresh to try again.</p>'});
