@@ -58,14 +58,20 @@ function eventsFold(evs,n){
 let peekT=0,hideT=0;
 function setupPeek(){
  const wk=$('week'),st=wk&&wk.querySelector('.stack');if(!st)return;
- let pk=$('peek');if(!pk){pk=document.createElement('div');pk.id='peek';pk.className='peek';pk.setAttribute('aria-hidden','true');wk.insertBefore(pk,st)}
- const show=f=>{if(openAll)return;const hb=document.querySelector('.dateline').getBoundingClientRect().bottom,sb=st.getBoundingClientRect().top;pk.style.maxHeight=Math.max(200,sb-hb+46)+'px';pk.style.setProperty('--c',f.style.getPropertyValue('--c'));pk.innerHTML=`<p class="ptab">${f.querySelector('.fbtn').innerHTML}</p>`+f.querySelector('.fin').innerHTML;pk.classList.remove('up');void pk.offsetWidth;pk.classList.add('up');st.querySelectorAll('.fold').forEach(x=>x.classList.toggle('on',x==f))};
- const hide=()=>{pk.classList.remove('up');st.querySelectorAll('.fold.on').forEach(x=>x.classList.remove('on'))};
+ let clip=$('ovclip');if(!clip){clip=document.createElement('div');clip.id='ovclip';clip.className='ovclip';clip.innerHTML='<article class="ov" id="peek"><h3 class="ftab"><span class="fbtn"></span></h3><div class="ovbody"></div></article>';document.body.appendChild(clip)}
+ const pk=$('peek');
+ const place=()=>{const r=st.querySelector('.fold').getBoundingClientRect();clip.style.height=Math.max(160,r.top-44)+'px'};
+ const show=f=>{if(openAll)return;place();pk.style.setProperty('--c',f.style.getPropertyValue('--c'));pk.style.setProperty('--x',f.style.getPropertyValue('--x'));pk.querySelector('.fbtn').innerHTML=f.querySelector('.fbtn').innerHTML;pk.querySelector('.ovbody').innerHTML=f.querySelector('.fin').innerHTML;
+  const fresh=!clip.classList.contains('up');st.querySelectorAll('.fold').forEach(x=>x.classList.toggle('on',x==f));
+  if(fresh){clip.classList.add('up')}else{pk.classList.remove('swap');void pk.offsetWidth;pk.classList.add('swap')}};
+ const hide=()=>{clip.classList.remove('up');st.querySelectorAll('.fold.on').forEach(x=>x.classList.remove('on'))};
+ window.__hidePeek=hide;
  if(matchMedia('(hover:none)').matches)return;
- st.addEventListener('mouseover',e=>{const f=e.target.closest('.fold');if(!f||f.classList.contains('on'))return;clearTimeout(hideT);clearTimeout(peekT);peekT=setTimeout(()=>show(f),pk.classList.contains('up')?220:90)});
- wk.addEventListener('mouseleave',()=>{clearTimeout(peekT);hideT=setTimeout(hide,250)});
- pk.addEventListener('mouseenter',()=>{clearTimeout(peekT);clearTimeout(hideT)});
- pk.addEventListener('click',e=>{if(!e.target.closest('a,button'))setOpen(true)});
+ st.addEventListener('mouseover',e=>{const f=e.target.closest('.fold');if(!f||f.classList.contains('on'))return;clearTimeout(hideT);clearTimeout(peekT);peekT=setTimeout(()=>show(f),clip.classList.contains('up')?160:60)});
+ const leave=()=>{clearTimeout(peekT);hideT=setTimeout(hide,280)},stay=()=>{clearTimeout(hideT)};
+ st.addEventListener('mouseleave',leave);clip.addEventListener('mouseleave',leave);clip.addEventListener('mouseenter',stay);st.addEventListener('mouseenter',stay);
+ clip.addEventListener('click',e=>{if(!e.target.closest('a,button'))setOpen(true)});
+ addEventListener('resize',()=>clip.classList.contains('up')&&place());
 }
 function renderWeek(items,wk,n){
  const folds=themeFolds(items);folds.push(eventsFold(EVENTS,n));
@@ -102,7 +108,7 @@ function renderArchive(){
  $('weeks').innerHTML=rows.length?stack(themeFolds(rows)):(ARCH.length?'<p class="empty" style="margin-top:30px">Nothing matches. Try removing a filter above.</p>':'');
 }
 
-const setOpen=v=>{const was=openAll;openAll=v;const pk=$('peek');if(pk&&v)pk.classList.remove('up');document.body.classList.toggle('open',v);if(v&&!was){const st=document.querySelector('#week .stack');st&&st.classList.add('rise');requestAnimationFrame(()=>{const t=$('this-week');t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});setTimeout(()=>st&&st.classList.remove('rise'),900)}const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
+const setOpen=v=>{const was=openAll;openAll=v;if(v&&window.__hidePeek)window.__hidePeek();document.body.classList.toggle('open',v);if(v&&!was){const st=document.querySelector('#week .stack');st&&st.classList.add('rise');requestAnimationFrame(()=>{const t=$('this-week');t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});setTimeout(()=>st&&st.classList.remove('rise'),900)}const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
 let wentDown=false;
 addEventListener('scroll',()=>{if(!$('week'))return;const hb=document.querySelector('header').offsetHeight;if(scrollY>hb)wentDown=true;if(wentDown&&scrollY<40){wentDown=false;setOpen(false)}},{passive:true});
 document.addEventListener('click',e=>{

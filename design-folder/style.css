@@ -380,3 +380,22 @@ header,header .scene,header .paper,header .sheet,header .minimast{max-width:none
 .home:not(.open) #week .stack{position:relative;z-index:61;pointer-events:none}
 .home:not(.open) #week .stack .fbtn,.home:not(.open) #week .stack .fold{pointer-events:auto}
 .peek{padding-bottom:62px!important}
+
+/* ===== hover: the real folder rises out of the stack as an overlay over the page ===== */
+.peek:not(.ov){display:none!important}
+.ovclip{position:fixed;left:0;right:0;top:0;height:60svh;overflow:hidden;z-index:80;pointer-events:none}
+.ovclip.up{pointer-events:auto}
+.ov{position:absolute;left:0;right:0;bottom:0;top:52px;background:var(--c) var(--grain);border-top:2.5px solid #111;padding:22px max(4vw,16px) 18px;display:flex;flex-direction:column;transform:translateY(calc(100% + 60px));transition:transform .5s cubic-bezier(.2,.9,.25,1.04);box-shadow:0 -14px 30px -16px #0007}
+.ovclip.up .ov{transform:none}
+.ov .ftab{top:-47px;left:calc(max(4vw,16px) + var(--x)*.9%)}
+.ov .fbtn{cursor:default}
+.ovbody{flex:1;min-height:0;overflow:auto;padding:2px 10px 10px 2px}
+.ovbody .files{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.ov.swap .ovbody{animation:ovs .35s ease both}
+@keyframes ovs{from{transform:translateY(24px);opacity:.2}to{transform:none;opacity:1}}
+.ov .file{transform:none!important;opacity:1!important}
+.stack.collapsed .fold.on>.ftab .fbtn{text-decoration:none;filter:brightness(.97)}
+.open .ovclip{display:none}
+@media(max-width:600px){.ov .ftab{left:calc(16px + var(--x)*.4%)}}
+@media (prefers-reduced-motion:reduce){.ov{transition:none}.ov.swap .ovbody{animation:none}}
+.stack.collapsed .fold.on>.ftab{visibility:hidden}
