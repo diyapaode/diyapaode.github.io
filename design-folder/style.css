@@ -237,3 +237,12 @@ h1,.h1s{white-space:nowrap;line-height:.92;letter-spacing:-.02em}
 /* always the beige light paper, whatever the system theme */
 :root,:root[data-theme=dark]{color-scheme:light;--bg:#eeebe3;--ink:#111;--soft:#3f3f3c;--dotc:#111}
 .folder::after{filter:none!important}
+
+/* folders run flush from edge to edge */
+.stack{margin-inline:calc(50% - 50vw)}
+.fold{border-left:0;border-right:0;border-radius:0;padding-inline:max(4vw,16px)}
+.ftab{left:calc(max(4vw,16px) + var(--x)*.9%)}
+.fold:last-child{border-bottom:0;padding-bottom:max(4vw,40px)}
+.stack.collapsed .fold:last-child{padding-bottom:28px}
+main{padding-bottom:0}
+@media(max-width:600px){.ftab{left:calc(16px + var(--x)*.4%)}}
