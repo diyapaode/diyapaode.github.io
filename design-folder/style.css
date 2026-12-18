@@ -416,3 +416,10 @@ header,header .scene,header .paper,header .sheet,header .minimast{max-width:none
 .stack.collapsed .fold:first-child{margin-top:0}
 .home:not(.open) .stack{padding-top:58px}
 @media(max-width:700px){.stack.collapsed .fold,.stack.collapsed .fold:hover{padding-bottom:62px!important}.stack.collapsed .fbtn{height:50px!important;font-size:14.5px!important;padding:0 16px!important}.stack.collapsed .ftab{top:-48px!important}}
+/* subhead as a small block to the left of the title */
+.mast{display:flex!important;align-items:center;gap:clamp(14px,2vw,32px);text-align:left}
+.mblock{flex:0 0 clamp(150px,16vw,250px);border-right:1.5px solid var(--ink);padding:2px clamp(12px,1.6vw,24px) 2px 0}
+.mblock .kick0{margin:0 0 6px;font-size:clamp(10px,.9vw,12px);letter-spacing:.18em}
+.mblock .sub0{margin:0;font:400 clamp(11px,1vw,14px)/1.35 Inter,sans-serif!important;font-style:normal!important}
+.mtitle{flex:1 1 0;min-width:0;text-align:center}
+@media(max-width:700px){.mast{flex-direction:column;align-items:stretch;gap:6px;text-align:center}.mblock{flex:none;border-right:0;padding:0}.mtitle{flex:none}}
