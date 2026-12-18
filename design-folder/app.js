@@ -1,13 +1,13 @@
 
 {
 const THEMES=[
- ['Branding and identity','#ff5fa2'],
- ['AI and tools','#dcec3a'],
- ['UX research','#3d5afe',1],
- ['Practitioner process','#ff7a1a'],
- ['Industry and careers','#1fc8a9'],
- ['Spaces and exhibitions','#a26bff',1],
- ['Illustration and craft','#ffd21f']
+ ['Branding and identity','#f7bfd4'],
+ ['AI and tools','#e6efa6'],
+ ['UX research','#bfc9ff'],
+ ['Practitioner process','#ffcfa8'],
+ ['Industry and careers','#b2e6d8'],
+ ['Spaces and exhibitions','#d9c8ff'],
+ ['Illustration and craft','#fde8a6']
 ];
 const COL=Object.fromEntries(THEMES.map(t=>[t[0],t[1]]));
 const $=id=>document.getElementById(id);
@@ -50,9 +50,9 @@ function eventsFold(evs,n){
  const up=evs.filter(e=>e.end>=n.date).sort((a,b)=>a.start.localeCompare(b.start));
  const past=evs.filter(e=>e.end<n.date&&e.highlights).sort((a,b)=>b.end.localeCompare(a.end));
  const dt=e=>e.dateText||(e.start==e.end?nice(e.start):parse(e.start).getUTCMonth()==parse(e.end).getUTCMonth()?parse(e.start).getUTCDate()+'–'+nice(e.end):nice(e.start)+' – '+nice(e.end));
- const one=(e,p)=>`<article class="file ev"><div class="art" style="color:#ff3b30">${ART('calendar')}</div><div class="fbody"><p class="kick">${esc(dt(e))} ${esc(e.start.slice(0,4))} · ${esc(e.mode)} · ${esc(e.cost)}</p><h3>${esc(e.name)}</h3><p class="s">${esc(e.about)}</p>${p?`<p class="s hl"><b>Highlights:</b> ${esc(e.highlights)}</p>`:''}<div class="fmeta"><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${p?'Watch back':'Details and registration'} →</a></div></div></article>`;
+ const one=(e,p)=>`<article class="file ev"><div class="art" style="color:#ff8f80">${ART('calendar')}</div><div class="fbody"><p class="kick">${esc(dt(e))} ${esc(e.start.slice(0,4))} · ${esc(e.mode)} · ${esc(e.cost)}</p><h3>${esc(e.name)}</h3><p class="s">${esc(e.about)}</p>${p?`<p class="s hl"><b>Highlights:</b> ${esc(e.highlights)}</p>`:''}<div class="fmeta"><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${p?'Watch back':'Details and registration'} →</a></div></div></article>`;
  const all=up.map(e=>one(e)).join('')+past.map(e=>one(e,1)).join('');
- return {id:'events',label:'Conferences to tune into',color:'#ff3b30',dark:1,count:up.length+past.length,inner:`<div class="files">${all||'<p class="empty">No conferences listed right now.</p>'}</div>`};
+ return {id:'events',label:'Conferences to tune into',color:'#ffbdb3',count:up.length+past.length,inner:`<div class="files">${all||'<p class="empty">No conferences listed right now.</p>'}</div>`};
 }
 
 function renderWeek(items,wk,n){
@@ -117,7 +117,7 @@ function draw(DATA){
  ITEMS=(DATA.items||[]).filter(x=>live(x,n));
  ARCH=ITEMS.filter(x=>monday(x.date)<WK);
  const latest=ITEMS.map(x=>x.date).sort().pop();
- if(latest&&$('pub')){const d=parse(latest);$('pub').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
+ if(latest&&$('pub')){const d=parse(latest);$('pub').innerHTML='<span class="dl">'+esc(d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}))+'</span><span class="ds">'+esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}))+'</span>'}
  EVENTS=DATA.events||[];
  const qs=(DATA.quotes||[]).filter(q=>q.week<=WK).sort((a,b)=>b.week.localeCompare(a.week));
  if(qs[0]&&$('qText')){$('qText').textContent=qs[0].text;$('qWho').textContent=qs[0].who+(qs[0].role?', '+qs[0].role:'')}

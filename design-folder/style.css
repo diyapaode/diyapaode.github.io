@@ -289,3 +289,15 @@ main{padding-bottom:0}
 .weekline #weekTitle{font:400 clamp(26px,3vw,36px)/1.1 "Libre Caslon Display",Georgia,serif}
 .weekline .hint{flex-basis:auto;margin-left:auto}
 @media(max-width:700px){.weekline .hint{margin-left:0;flex-basis:100%}}
+
+/* one-line dateline under the masthead: plain all-caps links */
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:10px max(1.2vw,16px);border-bottom:2.5px solid var(--ink);font:600 13px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.dateline nav{display:flex;gap:4px 26px;margin:0;border:0;flex-wrap:wrap}
+.dateline a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.dateline a:hover{border-bottom-color:#111}
+.dateline a[aria-current=page]{border-bottom-color:#111}
+@media(max-width:520px){.dateline{justify-content:center;font-size:12px;gap:4px 16px}.dateline nav{gap:4px 16px}}
+:root{--lime:#e4ee8c}
+.fbtn span{background:#fffdf6}
+.dateline .ds{display:none}
+@media(max-width:620px){.dateline{flex-wrap:nowrap;justify-content:space-between;font-size:11px;letter-spacing:.04em;gap:10px;padding-inline:12px}.dateline nav{flex-wrap:nowrap;gap:12px}.dateline .dl{display:none}.dateline .ds{display:inline;white-space:nowrap}.dateline a{white-space:nowrap}}
