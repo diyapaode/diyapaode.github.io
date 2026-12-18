@@ -379,3 +379,4 @@ header,header .scene,header .paper,header .sheet,header .minimast{max-width:none
 .peek{bottom:calc(100% - 46px);padding-bottom:18px;max-height:calc(100svh - 330px)}
 .home:not(.open) #week .stack{position:relative;z-index:61;pointer-events:none}
 .home:not(.open) #week .stack .fbtn,.home:not(.open) #week .stack .fold{pointer-events:auto}
+.peek{padding-bottom:62px!important}
