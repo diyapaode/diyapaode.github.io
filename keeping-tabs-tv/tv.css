@@ -13,7 +13,7 @@ button{cursor:pointer}
 /* ---------- cabinet ---------- */
 .tv{
  position:fixed;inset:0;display:grid;
- grid-template-columns:minmax(178px,15vw) minmax(0,1fr) minmax(196px,16vw);
+ grid-template-columns:clamp(132px,15vw,240px) minmax(0,1fr) clamp(150px,16vw,250px);
  grid-template-rows:auto minmax(0,1fr);
  gap:0 clamp(14px,1.8vw,30px);
  padding:clamp(10px,1.4vw,20px) clamp(16px,2vw,34px) clamp(16px,2vw,30px);
@@ -55,7 +55,7 @@ button{cursor:pointer}
 /* ---------- screen ---------- */
 .bay{container-type:size;min-height:0;display:flex;align-items:center;justify-content:center}
 .bezel{
- width:min(100cqw,calc(100cqh * 1.3333));aspect-ratio:4/3;padding:clamp(12px,2.2cqw,26px);
+ width:min(calc(100cqw - 24px),calc((100cqh - 24px) * 1.3333));aspect-ratio:4/3;padding:clamp(12px,2.2cqw,26px);
  background:linear-gradient(160deg,#4a443c,#2c2823 55%,#3a352e);
  border-radius:clamp(18px,3.2cqw,40px);
  box-shadow:0 0 0 3px #b9ad94,0 0 0 9px #e4dcc9,0 0 0 11px #b9ad94,inset 0 2px 6px rgba(0,0,0,.6),0 12px 30px rgba(60,40,20,.25);
@@ -162,7 +162,7 @@ button{cursor:pointer}
 .led.on{background:#ff9b6b;box-shadow:0 0 8px 2px rgba(255,140,90,.75)}
 
 .dialwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
-.dial{position:relative;width:clamp(128px,11vw,176px);aspect-ratio:1;border-radius:50%;
+.dial{position:relative;width:clamp(96px,min(11vw,21vh),176px);aspect-ratio:1;border-radius:50%;
  background:radial-gradient(circle at 50% 45%,#f8f4ea,#ded4bf 70%,#cfc3a9);box-shadow:0 0 0 2px #b3a88f,inset 0 2px 3px #fff,0 4px 10px rgba(60,45,20,.2)}
 .ring{position:absolute;inset:0}
 .ring .t{position:absolute;left:50%;top:50%;width:0;height:0}
@@ -204,7 +204,24 @@ button{cursor:pointer}
 .grille{flex:1;min-height:30px;width:100%;max-width:220px;border-radius:10px;background:radial-gradient(circle,#8f8673 1.6px,transparent 2px) 0 0/9px 9px;opacity:.6;margin-bottom:2px}
 
 /* ---------- small screens: the TV stands upright ---------- */
-@media (max-width:900px),(max-aspect-ratio:1/1){
+/* short or narrow landscape screens: everything still fits, just tighter */
+@media (max-height:760px),(max-width:1100px){
+ .key{padding:clamp(5px,1vh,10px) 10px;gap:8px}
+ .keys{gap:clamp(4px,.9vh,9px)}
+ .right{gap:clamp(6px,1.4vh,14px)}
+ .power{width:38px;height:38px}
+ .trans button{height:34px;width:42px}
+ .more{padding:9px 10px}
+ .lcd{font-size:17px;padding:7px 8px 5px}
+}
+@media (max-height:640px),(max-width:960px){
+ .key .ct{display:none}
+ .key .nm{font-size:11.5px}
+ .lbl,.tiny{font-size:9.5px}
+ .plate{padding-bottom:4px}
+ .brand small{display:none}
+}
+@media (max-aspect-ratio:4/5),(max-width:560px){
  body{overflow:auto}
  .tv{position:relative;inset:auto;min-height:100%;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;gap:14px;border-radius:0;box-shadow:none;padding:14px}
  .plate{grid-row:1}

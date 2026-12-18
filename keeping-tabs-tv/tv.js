@@ -1,5 +1,5 @@
 /* Keeping Tabs TV: this week's design news, read out by an anchor on an old television.
-   Reads ../news.json (the same file the main site uses), so it updates itself each morning. */
+   Reads ../design-folder/news.json (the same file the main site uses), so it updates itself each morning. */
 {
 const THEMES=[
  ['Branding and identity','#f7bfd4'],
@@ -339,7 +339,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){s
 const clock=()=>{const n=london();$('clock').textContent=String(n.hour).padStart(2,'0')+':'+n.min};clock();setInterval(clock,15000);
 
 /* ---------- data ---------- */
-fetch('../news.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;build();marks();lcd.textContent='CH 00 · Off';lcd.classList.add('dim');
+fetch('../design-folder/news.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;build();marks();lcd.textContent='CH 00 · Off';lcd.classList.add('dim');
  const q=new URLSearchParams(location.search).get('ch');if(q){const i=CH.findIndex(c=>c.name.toLowerCase()==q.toLowerCase());if(i>0){ch=i;setKnob(angles[i])}}
  setInterval(()=>{const n=london();if(currentWeek(n)!=WEEK&&!playing)build()},60000);
 }).catch(()=>{$('wake').innerHTML='<span>No signal. Refresh to try again.</span>'});
