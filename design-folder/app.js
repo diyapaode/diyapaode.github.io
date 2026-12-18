@@ -126,7 +126,7 @@ function draw(DATA){
  try{const f=JSON.parse(localStorage.getItem('df-filters')||'null');if(f){Object.assign(state,f,{q:''});[['fWeek','week'],['fRegion','region'],['fFormat','format'],['fSource','source']].forEach(([i,k])=>{$(i).value=state[k];if($(i).value!==state[k])state[k]=''})}}catch(e){}
  renderArchive();
 }
-fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(DATA=>{
+fetch('news.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(DATA=>{
  draw(DATA);
  if($('week'))setOpen(openAll);
  /* if the page is left open over Monday 8:00, roll the issue over by itself */

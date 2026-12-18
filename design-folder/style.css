@@ -233,3 +233,7 @@ h1,.h1s{white-space:nowrap;line-height:.92;letter-spacing:-.02em}
 .doodle{display:none!important}
 .front{border-bottom:0}
 .scene{border-bottom:2.5px solid var(--ink)}
+
+/* always the beige light paper, whatever the system theme */
+:root,:root[data-theme=dark]{color-scheme:light;--bg:#eeebe3;--ink:#111;--soft:#3f3f3c;--dotc:#111}
+.folder::after{filter:none!important}
