@@ -351,3 +351,28 @@ h1,.h1s{font-size:clamp(30px,min(7.8vw,12vh),112px)!important}
 .home:not(.open) .stack.collapsed .fold:hover>.fwrap>.fin,.home:not(.open) .stack.collapsed .fold:focus-within>.fwrap>.fin{max-height:max(200px,calc(100svh - 330px));overflow:auto}
 .home:not(.open) .stack.collapsed .fold:hover .art,.home:not(.open) .stack.collapsed .fold:focus-within .art{aspect-ratio:2/1}
 .home:not(.open) .stack.collapsed .fold:hover .file .s,.home:not(.open) .stack.collapsed .fold:focus-within .file .s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ===== fixes: edge-to-edge rules, home link, stable hover peek ===== */
+html,body{margin:0}
+header,header .scene,header .paper,header .sheet,header .minimast{max-width:none!important;margin:0!important;padding-inline:0!important}
+.homelink{text-decoration:none;color:inherit}
+.homelink:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+/* folders never change size on hover any more */
+.stack.collapsed .fold,.stack.collapsed .fold:hover,.stack.collapsed .fold:focus-within,.home:not(.open) .stack.collapsed .fold:hover,.home:not(.open) .stack.collapsed .fold:focus-within{padding-top:8px!important;padding-bottom:40px!important}
+.stack.collapsed .fold:last-child,.stack.collapsed .fold:last-child:hover{padding-bottom:10px!important}
+@media(max-width:700px){.stack.collapsed .fold,.stack.collapsed .fold:hover{padding-bottom:58px!important}}
+.stack.collapsed .fold:hover>.fwrap,.stack.collapsed .fold:focus-within>.fwrap{grid-template-rows:0fr!important}
+.stack.collapsed .fold:hover>.fwrap>.fin,.stack.collapsed .fold:focus-within>.fwrap>.fin{visibility:hidden!important;padding:0!important;margin:0!important;max-height:none!important}
+.home:not(.open):has(.fold:hover) .qotw{opacity:1}
+.stack.collapsed .fold.on .fbtn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#week{position:relative}
+.peek{position:absolute;left:0;right:0;bottom:calc(100% - 58px);margin-inline:calc(50% - 50vw);z-index:60;background:var(--c,#eee) var(--grain);border-top:2.5px solid #111;border-bottom:2.5px solid #111;padding:16px max(4vw,16px) 70px;max-height:calc(100svh - 120px);overflow:auto;transform:translateY(60px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.05),opacity .2s;box-shadow:0 -10px 24px -14px #0006}
+.peek.up{transform:none;opacity:1;pointer-events:auto}
+.peek .ptab{margin:0 0 12px;font:700 15px Inter,sans-serif;display:flex;gap:10px;align-items:center}
+.peek .ptab span{font-size:13px;background:#fffdf6;border:2px solid #111;border-radius:99px;padding:0 8px}
+.peek .files{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,260px);overflow-x:auto;padding:2px 8px 10px 2px}
+.peek .file{transform:none!important;opacity:1!important}
+.peek .art{aspect-ratio:2/1}
+.peek .file .s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.open .peek{display:none}
+@media (prefers-reduced-motion:reduce){.peek{transition:none}}

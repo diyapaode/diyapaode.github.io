@@ -55,6 +55,18 @@ function eventsFold(evs,n){
  return {id:'events',label:'Conferences to tune into',color:'#ffbdb3',count:up.length+past.length,inner:`<div class="files">${all||'<p class="empty">No conferences listed right now.</p>'}</div>`};
 }
 
+let peekT=0,hideT=0;
+function setupPeek(){
+ const wk=$('week'),st=wk&&wk.querySelector('.stack');if(!st)return;
+ let pk=$('peek');if(!pk){pk=document.createElement('div');pk.id='peek';pk.className='peek';pk.setAttribute('aria-hidden','true');wk.insertBefore(pk,st)}
+ const show=f=>{if(openAll)return;pk.style.setProperty('--c',f.style.getPropertyValue('--c'));pk.innerHTML=`<p class="ptab">${f.querySelector('.fbtn').innerHTML}</p>`+f.querySelector('.fin').innerHTML;pk.classList.remove('up');void pk.offsetWidth;pk.classList.add('up');st.querySelectorAll('.fold').forEach(x=>x.classList.toggle('on',x==f))};
+ const hide=()=>{pk.classList.remove('up');st.querySelectorAll('.fold.on').forEach(x=>x.classList.remove('on'))};
+ if(matchMedia('(hover:none)').matches)return;
+ st.addEventListener('mouseover',e=>{const f=e.target.closest('.fold');if(!f||f.classList.contains('on'))return;clearTimeout(hideT);clearTimeout(peekT);peekT=setTimeout(()=>show(f),pk.classList.contains('up')?220:90)});
+ wk.addEventListener('mouseleave',()=>{clearTimeout(peekT);hideT=setTimeout(hide,250)});
+ pk.addEventListener('mouseenter',()=>{clearTimeout(peekT);clearTimeout(hideT)});
+ pk.addEventListener('click',e=>{if(!e.target.closest('a,button'))setOpen(true)});
+}
 function renderWeek(items,wk,n){
  const folds=themeFolds(items);folds.push(eventsFold(EVENTS,n));
  const cls=openAll?'':'collapsed';
@@ -90,7 +102,7 @@ function renderArchive(){
  $('weeks').innerHTML=rows.length?stack(themeFolds(rows)):(ARCH.length?'<p class="empty" style="margin-top:30px">Nothing matches. Try removing a filter above.</p>':'');
 }
 
-const setOpen=v=>{const was=openAll;openAll=v;document.body.classList.toggle('open',v);if(v&&!was){const st=document.querySelector('#week .stack');st&&st.classList.add('rise');requestAnimationFrame(()=>{const t=$('this-week');t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});setTimeout(()=>st&&st.classList.remove('rise'),900)}const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
+const setOpen=v=>{const was=openAll;openAll=v;const pk=$('peek');if(pk&&v)pk.classList.remove('up');document.body.classList.toggle('open',v);if(v&&!was){const st=document.querySelector('#week .stack');st&&st.classList.add('rise');requestAnimationFrame(()=>{const t=$('this-week');t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});setTimeout(()=>st&&st.classList.remove('rise'),900)}const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
 let wentDown=false;
 addEventListener('scroll',()=>{if(!$('week'))return;const hb=document.querySelector('header').offsetHeight;if(scrollY>hb)wentDown=true;if(wentDown&&scrollY<40){wentDown=false;setOpen(false)}},{passive:true});
 document.addEventListener('click',e=>{
@@ -126,7 +138,7 @@ function draw(DATA){
 }
 fetch('news.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(DATA=>{
  draw(DATA);
- if($('week'))setOpen(openAll);
+ if($('week')){setOpen(openAll);setupPeek()}
  /* if the page is left open over Monday 8:00, roll the issue over by itself */
  setInterval(()=>{const n=now();if(currentWeek(n)!=WK)draw(DATA)},60000);
 }).catch(()=>{($('week')||$('weeks')).innerHTML='<p class="empty">The news file did not load. Refresh to try again.</p>'});
