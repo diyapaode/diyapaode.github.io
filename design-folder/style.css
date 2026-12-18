@@ -346,3 +346,8 @@ h1,.h1s{font-family:Arvo,Rockwell,Georgia,serif!important;font-weight:700!import
 .weekline{display:none!important}
 h1,.h1s{font-size:clamp(30px,min(7.8vw,12vh),112px)!important}
 @media(max-width:700px){.stack.collapsed .fold{padding-bottom:58px}.stack.collapsed .fold:last-child{padding-bottom:12px}}
+.home:not(.open) .mast,.home:not(.open) .dateline{flex:none}
+.home:not(.open) header{overflow:hidden}
+.home:not(.open) .stack.collapsed .fold:hover>.fwrap>.fin,.home:not(.open) .stack.collapsed .fold:focus-within>.fwrap>.fin{max-height:max(200px,calc(100svh - 330px));overflow:auto}
+.home:not(.open) .stack.collapsed .fold:hover .art,.home:not(.open) .stack.collapsed .fold:focus-within .art{aspect-ratio:2/1}
+.home:not(.open) .stack.collapsed .fold:hover .file .s,.home:not(.open) .stack.collapsed .fold:focus-within .file .s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
