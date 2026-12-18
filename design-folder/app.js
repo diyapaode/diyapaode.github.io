@@ -59,7 +59,7 @@ let peekT=0,hideT=0;
 function setupPeek(){
  const wk=$('week'),st=wk&&wk.querySelector('.stack');if(!st)return;
  let pk=$('peek');if(!pk){pk=document.createElement('div');pk.id='peek';pk.className='peek';pk.setAttribute('aria-hidden','true');wk.insertBefore(pk,st)}
- const show=f=>{if(openAll)return;pk.style.setProperty('--c',f.style.getPropertyValue('--c'));pk.innerHTML=`<p class="ptab">${f.querySelector('.fbtn').innerHTML}</p>`+f.querySelector('.fin').innerHTML;pk.classList.remove('up');void pk.offsetWidth;pk.classList.add('up');st.querySelectorAll('.fold').forEach(x=>x.classList.toggle('on',x==f))};
+ const show=f=>{if(openAll)return;const hb=document.querySelector('.dateline').getBoundingClientRect().bottom,sb=st.getBoundingClientRect().top;pk.style.maxHeight=Math.max(200,sb-hb+46)+'px';pk.style.setProperty('--c',f.style.getPropertyValue('--c'));pk.innerHTML=`<p class="ptab">${f.querySelector('.fbtn').innerHTML}</p>`+f.querySelector('.fin').innerHTML;pk.classList.remove('up');void pk.offsetWidth;pk.classList.add('up');st.querySelectorAll('.fold').forEach(x=>x.classList.toggle('on',x==f))};
  const hide=()=>{pk.classList.remove('up');st.querySelectorAll('.fold.on').forEach(x=>x.classList.remove('on'))};
  if(matchMedia('(hover:none)').matches)return;
  st.addEventListener('mouseover',e=>{const f=e.target.closest('.fold');if(!f||f.classList.contains('on'))return;clearTimeout(hideT);clearTimeout(peekT);peekT=setTimeout(()=>show(f),pk.classList.contains('up')?220:90)});
