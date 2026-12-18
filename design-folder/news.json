@@ -1,4 +1,7 @@
-{"items":[
+{"quotes":[
+{"week": "2026-12-14", "text": "The details are not the details. They make the design.", "who": "Charles Eames", "role": "designer", "url": "https://www.eamesoffice.com/"}
+],
+"items":[
 {"id": "2026-12-18-jobs-plan", "date": "2026-12-18", "section": "uk", "region": "UK", "theme": "Industry and careers", "format": "News", "source": "Design Week", "title": "Creative Industries Jobs Plan", "summary": "The government's 3-year plan aims to fill 433,000 extra creative jobs by 2035. It brings in new vocational GCSEs in product design and £9m for Discover Creative Careers, but the skills charter mostly leaves out small studios.", "url": "https://www.designweek.co.uk/uk-creative-industries-jobs-plan-to-tackle-sector-skills-and-retention/", "art": "people"},
 {"id": "2026-12-18-wrapped", "date": "2026-12-18", "section": "uk", "region": "UK", "theme": "Industry and careers", "format": "Opinion", "source": "Creative Boom", "title": "2026 wrapped: the year of the strategist", "summary": "Independent studios grew, craft came back, and AI became the argument for human judgement.", "url": "https://www.creativeboom.com/news/booms-shakes-2026-wrapped-from-industry-consolidation-to-a-new-focus-on-craft-and-why-suddenly-wanted-a-strategist-this-year/", "art": "chart"},
 {"id": "2026-12-18-mancity", "date": "2026-12-18", "section": "uk", "region": "UK", "theme": "Spaces and exhibitions", "format": "News", "source": "Design Week", "title": "Manchester City's new museum", "summary": "Ralph Appelbaum Associates designed the new museum experience at the Etihad Campus.", "url": "https://www.designweek.co.uk/ralph-appelbaum-associates-designs-manchester-city-museum-experience-at-etihad-campus/", "art": "museum"},

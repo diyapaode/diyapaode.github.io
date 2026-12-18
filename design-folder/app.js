@@ -40,9 +40,9 @@ const card=(it,wk)=>`<article class="file">
 <button class="save" type="button" data-id="${esc(it.id)}" aria-pressed="${saved.has(it.id)}" aria-label="Save ${esc(it.title)}"><svg fill="none"><use href="#sv"/></svg></button></div></div></article>`;
 
 const XS=[2,30,14,44,8,36,22,50];
-const stack=(folds,cls)=>`<div class="stack${cls?' '+cls:''}">${folds.map((f,i)=>`<section class="fold${f.dark?' dk':''}"${f.id?` id="${f.id}"`:''} style="--c:${f.color};--x:${XS[i%XS.length]};z-index:${i+1}"><h3 class="ftab"><button type="button" class="fbtn">${esc(f.label)} <span>${f.count}</span></button></h3><div class="fwrap"><div class="fin">${f.inner}</div></div></section>`).join('')}</div>`;
+const stack=(folds,cls)=>`<div class="stack${cls?' '+cls:''}">${folds.map((f,i)=>`<section class="fold${f.dark?' dk':''}"${f.id?` id="${f.id}"`:''}${f.theme?` data-theme="${esc(f.theme)}"`:''} style="--c:${f.color};--x:${XS[i%XS.length]};z-index:${i+1}"><h3 class="ftab"><button type="button" class="fbtn">${esc(f.label)} <span>${f.count}</span></button></h3><div class="fwrap"><div class="fin">${f.inner}</div></div></section>`).join('')}</div>`;
 
-const themeFolds=items=>THEMES.map(([t,c,d])=>{const l=items.filter(x=>x.theme==t).sort((a,b)=>b.date.localeCompare(a.date));return l.length?{label:t,color:c,dark:d,count:l.length,inner:`<div class="files">${l.map(x=>card(x)).join('')}</div>`}:null}).filter(Boolean);
+const themeFolds=items=>THEMES.map(([t,c,d])=>{const l=items.filter(x=>x.theme==t).sort((a,b)=>b.date.localeCompare(a.date));return l.length?{theme:t,label:t,color:c,dark:d,count:l.length,inner:`<div class="files">${l.map(x=>card(x)).join('')}</div>`}:null}).filter(Boolean);
 
 let openAll=false,ITEMS=[],ARCH=[],EVENTS=[],state={theme:'',week:'',region:'',format:'',source:'',q:'',saved:false};
 
@@ -57,24 +57,23 @@ function eventsFold(evs,n){
 
 function renderWeek(items,wk,n){
  $('weekTitle').textContent='This week, '+weekLabel(wk);
- $('next').textContent='The next issue opens on Monday '+nice(add(wk,7))+' at 8:00 UK time.';
- const lead=items.find(x=>x.lead)||[...items].sort((a,b)=>b.date.localeCompare(a.date))[0];
- if(lead){$('leadKicker').textContent=lead.theme+' · '+nice(lead.date,1);$('leadTitle').textContent=lead.title;$('leadSum').textContent=lead.summary;$('leadLink').href=safeUrl(lead.url);$('leadLink').textContent='Read on '+lead.source+' →';$('leadPic').style.color=COL[lead.theme]||'#dcec3a';$('leadPic').innerHTML=ART(lead.art,lead.theme,esc(lead.title))}
+ $('next').textContent='Next issue: Monday '+nice(add(wk,7))+', 8:00 UK time';
  const folds=themeFolds(items);folds.push(eventsFold(EVENTS,n));
  const cls=openAll?'':'collapsed';
  $('week').innerHTML=items.length?stack(folds,cls):'<p class="empty">Nothing filed yet this week. The first notes land at 8:00.</p>'+stack([eventsFold(EVENTS,n)],cls);
 }
 
-function opts(id,vals,all){$(id).innerHTML=`<option value="">${esc(all)}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}
+const FILTERS=[['theme','Theme'],['week','Week'],['region','Region'],['format','Format'],['source','Source']];
+const chipRow=(id,k,vals,label,color)=>{$(id).innerHTML=[['',label]].concat(vals.map(v=>[v[0],v[1]])).map(([v,t])=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="false">${color&&v?`<i style="background:${COL[v]}"></i>`:''}${esc(t)}${v&&k!='theme'&&k!='week'?'':''}</button>`).join('')};
+const cnt=(k,v)=>ARCH.filter(x=>(k=='week'?monday(x.date):x[k])==v).length;
 
 function setupArchive(){
  const weeks=[...new Set(ARCH.map(x=>monday(x.date)))].sort().reverse();
- $('fWeek').innerHTML='<option value="">All weeks</option>'+weeks.map(w=>`<option value="${esc(w)}">Week of ${esc(nice(w))} ${w.slice(0,4)}</option>`).join('');
- opts('fFormat',[...new Set(ARCH.map(x=>x.format))].sort(),'All formats');
- opts('fSource',[...new Set(ARCH.map(x=>x.source))].sort(),'All sources');
- const max=Math.max(1,...weeks.map(w=>ARCH.filter(x=>monday(x.date)==w).length));
- $('timeline').innerHTML=weeks.map(w=>{const c=ARCH.filter(x=>monday(x.date)==w).length;return`<button type="button" data-w="${esc(w)}" aria-pressed="false"><b>${esc(nice(w))}</b>${c} note${c==1?'':'s'}<i style="width:${Math.round(c/max*100)}%"></i></button>`}).join('');
- $('tabs').innerHTML=[['','#fffdf6'],...THEMES].map(([t,c,d],i)=>`<button type="button" data-t="${esc(t)}" aria-pressed="${!t}" class="${d?'dk':''}" style="--c:${c};z-index:${10-i}">${esc(t||'All themes')}</button>`).join('');
+ chipRow('cTheme','theme',THEMES.filter(([t])=>cnt('theme',t)).map(([t])=>[t,`${t} (${cnt('theme',t)})`]),'All themes',1);
+ chipRow('timeline','week',weeks.map(w=>[w,`Week of ${nice(w)} ${w.slice(0,4)} (${cnt('week',w)})`]),'All time');
+ chipRow('cRegion','region',['UK','Global'].filter(v=>cnt('region',v)).map(v=>[v,v]),'UK and global');
+ chipRow('cFormat','format',[...new Set(ARCH.map(x=>x.format))].sort().map(v=>[v,v]),'All formats');
+ chipRow('cSource','source',[...new Set(ARCH.map(x=>x.source))].sort().map(v=>[v,v]),'All sources');
 }
 
 function match(x){
@@ -84,12 +83,13 @@ function match(x){
 
 function renderArchive(){
  const rows=ARCH.filter(match).sort((a,b)=>b.date.localeCompare(a.date));
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==state.theme));
- document.querySelectorAll('#timeline button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==state.week));
+ document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',state[b.dataset.k]==b.dataset.v));
  $('fSaved').setAttribute('aria-pressed',state.saved);
- $('count').textContent=ARCH.length?`${rows.length} of ${ARCH.length} archived notes`:'The archive starts filling up once this week closes.';
- $('weeks').innerHTML=rows.length?stack(themeFolds(rows)):(ARCH.length?'<p class="empty" style="margin-top:30px">No notes match these filters. Try clearing one.</p>':'');
- try{localStorage.setItem('df-filters',JSON.stringify({...state,q:''}))}catch(e){}
+ const act=FILTERS.filter(([k])=>state[k]).map(([k,l])=>`<button type="button" class="tag" data-clear="${k}">${esc(k=='week'?'Week of '+nice(state[k]):state[k])} <span aria-hidden="true">×</span><span class="vh"> remove</span></button>`);
+ if(state.saved)act.push(`<button type="button" class="tag" data-clear="saved">Saved only <span aria-hidden="true">×</span></button>`);
+ if(state.q.trim())act.push(`<button type="button" class="tag" data-clear="q">“${esc(state.q.trim())}” <span aria-hidden="true">×</span></button>`);
+ $('count').innerHTML=ARCH.length?`<b>${rows.length} ${rows.length==1?'story':'stories'}</b>${act.length?' '+act.join(' ')+' <button type="button" class="clear" data-clear="all">Clear all</button>':''}`:'The archives fill up once this week closes.';
+ $('weeks').innerHTML=rows.length?stack(themeFolds(rows)):(ARCH.length?'<p class="empty" style="margin-top:30px">Nothing matches. Try removing a filter above.</p>':'');
 }
 
 const setOpen=v=>{openAll=v;const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
@@ -99,13 +99,12 @@ document.addEventListener('click',e=>{
  if(!openAll&&e.target.closest('#week .stack')){setOpen(true);if(e.target.closest('.fbtn'))return}
  const s=e.target.closest('.save');
  if(s){const id=s.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);store();document.querySelectorAll(`.save[data-id="${CSS.escape(id)}"]`).forEach(b=>b.setAttribute('aria-pressed',saved.has(id)));if(state.saved)renderArchive();return}
- const t=e.target.closest('#tabs button');if(t){state.theme=t.dataset.t;renderArchive();return}
- const w=e.target.closest('#timeline button');if(w){state.week=state.week==w.dataset.w?'':w.dataset.w;$('fWeek').value=state.week;renderArchive();return}
+ const c=e.target.closest('.chips button');if(c){const k=c.dataset.k,v=c.dataset.v;state[k]=state[k]==v?'':v;renderArchive();return}
+ const x=e.target.closest('[data-clear]');if(x){const k=x.dataset.clear;if(k=='all'){state={theme:'',week:'',region:'',format:'',source:'',q:'',saved:false};$('fQ').value=''}else if(k=='saved')state.saved=false;else if(k=='q'){state.q='';$('fQ').value=''}else state[k]='';renderArchive();return}
+ const ft=e.target.closest('#weeks .fbtn');if(ft){const t=ft.closest('.fold').dataset.theme;if(t){state.theme=state.theme==t?'':t;renderArchive();scrollTo({top:$('fbar').offsetTop-10,behavior:'smooth'})}return}
 });
-if($('weeks')){[['fWeek','week'],['fRegion','region'],['fFormat','format'],['fSource','source']].forEach(([id,k])=>$(id).addEventListener('change',e=>{state[k]=e.target.value;renderArchive()}));
-$('fQ').addEventListener('input',e=>{state.q=e.target.value;renderArchive()});
-$('fSaved').addEventListener('click',()=>{state.saved=!state.saved;renderArchive()});
-$('fReset').addEventListener('click',()=>{state={theme:'',week:'',region:'',format:'',source:'',q:'',saved:false};['fWeek','fRegion','fFormat','fSource','fQ'].forEach(i=>$(i).value='');renderArchive()});}
+if($('weeks')){$('fQ').addEventListener('input',e=>{state.q=e.target.value;renderArchive()});
+$('fSaved').addEventListener('click',()=>{state.saved=!state.saved;renderArchive()});}
 
 addEventListener('claude:export',e=>e.detail.setRows('#weeks',ARCH.filter(match).map(x=>({Date:x.date,Title:x.title,Summary:x.summary,Theme:x.theme,Region:x.region,Format:x.format,Source:x.source,Link:x.url,Saved:saved.has(x.id)?'Yes':''}))));
 
@@ -120,10 +119,11 @@ function draw(DATA){
  const latest=ITEMS.map(x=>x.date).sort().pop();
  if(latest&&$('pub')){const d=parse(latest);$('pub').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
  EVENTS=DATA.events||[];
+ const qs=(DATA.quotes||[]).filter(q=>q.week<=WK).sort((a,b)=>b.week.localeCompare(a.week));
+ if(qs[0]&&$('qText')){$('qText').textContent=qs[0].text;$('qWho').textContent=qs[0].who+(qs[0].role?', '+qs[0].role:'')}
  if($('week'))renderWeek(ITEMS.filter(x=>monday(x.date)==WK),WK,n);
  if(!$('weeks'))return;
  setupArchive();
- try{const f=JSON.parse(localStorage.getItem('df-filters')||'null');if(f){Object.assign(state,f,{q:''});[['fWeek','week'],['fRegion','region'],['fFormat','format'],['fSource','source']].forEach(([i,k])=>{$(i).value=state[k];if($(i).value!==state[k])state[k]=''})}}catch(e){}
  renderArchive();
 }
 fetch('news.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(DATA=>{

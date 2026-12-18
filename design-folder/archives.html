@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1797603004">
+<link rel="stylesheet" href="style.css?v=1797603179">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,36 +24,29 @@
 </header>
 <main>
  <section id="archive" class="wrap" style="margin-top:10px">
-  <div class="intro" style="margin-bottom:30px">
+  <div class="intro" style="margin-bottom:22px">
    <h2>Archives</h2>
-   <p>Every past issue, kept on file. Pick a theme tab, or narrow it down by week, region, format or source.</p>
+   <p>Every past issue, kept on file. Pick a theme or a week to narrow it down.</p>
   </div>
-  <div class="tabs" id="tabs" role="group" aria-label="Theme"></div>
-  <div class="drawer">
-   <div class="filters">
-    <label for="fWeek">Week
-     <select id="fWeek"></select></label>
-    <label for="fRegion">Region
-     <select id="fRegion"><option value="">UK and global</option><option>UK</option><option>Global</option></select></label>
-    <label for="fFormat">Format
-     <select id="fFormat"></select></label>
-    <label for="fSource">Source
-     <select id="fSource"></select></label>
-    <label for="fQ">Search
-     <input type="search" id="fQ" placeholder="Figma, typefaces, accessibility…"></label>
+  <div class="fbar" id="fbar">
+   <div class="srow">
+    <label class="sbox" for="fQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#111" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#111" stroke-width="2.8" stroke-linecap="round"/></svg><span class="vh">Search the archives</span><input type="search" id="fQ" placeholder="Search the archives, e.g. Figma or typefaces"></label>
+    <button type="button" id="fSaved" class="savedbtn" aria-pressed="false"><svg fill="none" aria-hidden="true"><use href="#sv"/></svg>Saved</button>
    </div>
-   <div class="toggles">
-    <button type="button" id="fSaved" aria-pressed="false">Only my saved notes</button>
-    <button type="button" id="fReset">Clear filters</button>
-   </div>
-   <div class="timeline" id="timeline" role="group" aria-label="Timeline"></div>
+   <div class="frow"><span class="flab">Theme</span><div class="chips" id="cTheme" role="group" aria-label="Theme"></div></div>
+   <div class="frow"><span class="flab">Week</span><div class="chips" id="timeline" role="group" aria-label="Week"></div></div>
+   <details class="more"><summary>More filters: region, format, source</summary>
+    <div class="frow"><span class="flab">Region</span><div class="chips" id="cRegion" role="group" aria-label="Region"></div></div>
+    <div class="frow"><span class="flab">Format</span><div class="chips" id="cFormat" role="group" aria-label="Format"></div></div>
+    <div class="frow"><span class="flab">Source</span><div class="chips" id="cSource" role="group" aria-label="Source"></div></div>
+   </details>
    <p class="count" id="count" aria-live="polite"></p>
   </div>
   <div class="weeks" id="weeks"></div>
  </section>
 </main>
 
-<script src="art.js?v=1797603004"></script>
-<script src="app.js?v=1797603004"></script>
+<script src="art.js?v=1797603179"></script>
+<script src="app.js?v=1797603179"></script>
 </body>
 </html>

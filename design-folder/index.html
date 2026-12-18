@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1797603004">
+<link rel="stylesheet" href="style.css?v=1797603179">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -41,14 +41,14 @@
     <div class="mast"><h1>The Design Folder</h1></div>
     <p class="pub" id="pub">This week's edition</p>
     <nav aria-label="Sections"><ul class="navtabs"><li><a href="index.html" aria-current="page">This week</a></li><li><a href="index.html#events">Conferences</a></li><li><a href="archives.html">Archives</a></li></ul></nav>
-    <div class="front">
-     <div class="pic" id="leadPic"></div>
-     <div class="lead">
-      <span id="leadKicker">Lead story</span>
-      <h2 id="leadTitle">This week in design</h2>
-      <p id="leadSum"></p>
-      <a id="leadLink" href="#this-week" target="_blank" rel="noopener">Read the story →</a>
+    <figure class="qotw" id="qotw">
+     <svg class="qmark" viewBox="0 0 160 120" aria-hidden="true"><path d="M14 104c0-40 12-70 46-90l8 12c-18 12-26 28-26 44h22v34zM90 104c0-40 12-70 46-90l8 12c-18 12-26 28-26 44h22v34z" fill="var(--lime)" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M22 112h44M98 112h44" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
+     <div>
+      <p class="qlab">Quote of the week</p>
+      <blockquote id="qText">The details are not the details. They make the design.</blockquote>
+      <figcaption id="qWho">Charles Eames, designer</figcaption>
      </div>
+    </figure>
     </div>
    </div>
   </div>
@@ -57,11 +57,7 @@
 
 <main>
  <section id="this-week" class="wrap">
-  <div class="intro">
-   <h2 id="weekTitle">This week</h2>
-   <p>Everything filed since Monday 8:00. <span id="next">A new issue opens every Monday at 8:00 UK time.</span> This week then moves into the <a href="archives.html">archives</a>.</p>
-   <p class="hint" id="hint">Hover over a folder to peek inside, or click to open them all.</p>
-  </div>
+  <div class="weekline"><span id="weekTitle">This week</span><span id="next"></span><span class="hint" id="hint">Hover over a folder to peek inside, or click to open them all.</span></div>
   <div id="week"><p class="empty">Loading this week's news…</p></div>
  </section>
 
@@ -69,7 +65,7 @@
 </main>
 
 
-<script src="art.js?v=1797603004"></script>
-<script src="app.js?v=1797603004"></script>
+<script src="art.js?v=1797603179"></script>
+<script src="app.js?v=1797603179"></script>
 </body>
 </html>
