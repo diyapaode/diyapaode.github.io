@@ -301,3 +301,9 @@ main{padding-bottom:0}
 .fbtn span{background:#fffdf6}
 .dateline .ds{display:none}
 @media(max-width:620px){.dateline{flex-wrap:nowrap;justify-content:space-between;font-size:11px;letter-spacing:.04em;gap:10px;padding-inline:12px}.dateline nav{flex-wrap:nowrap;gap:12px}.dateline .dl{display:none}.dateline .ds{display:inline;white-space:nowrap}.dateline a{white-space:nowrap}}
+
+/* Keeping Tabs masthead */
+h1,.h1s{text-transform:none!important;letter-spacing:-.03em}
+.kick0{margin:0 0 4px;font:700 clamp(12px,1.3vw,16px)/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.22em}
+.sub0{margin:8px 0 0;font:400 clamp(17px,2.2vw,28px)/1.25 "Libre Caslon Text",Georgia,serif;font-style:italic}
+h1,.h1s{line-height:1.12!important;margin:0!important}
