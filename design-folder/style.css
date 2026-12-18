@@ -307,3 +307,42 @@ h1,.h1s{text-transform:none!important;letter-spacing:-.03em}
 .kick0{margin:0 0 4px;font:700 clamp(12px,1.3vw,16px)/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.22em}
 .sub0{margin:8px 0 0;font:400 clamp(17px,2.2vw,28px)/1.25 "Libre Caslon Text",Georgia,serif;font-style:italic}
 h1,.h1s{line-height:1.12!important;margin:0!important}
+
+/* ===== geometric masthead, shorter ===== */
+h1,.h1s{font-family:Arvo,Rockwell,Georgia,serif!important;font-weight:700!important;text-transform:uppercase!important;font-size:clamp(30px,min(5.6vw,8.5vh),78px)!important;line-height:1.05!important;white-space:nowrap}
+.mast{padding:clamp(8px,1.4vh,16px) max(1.2vw,12px) clamp(6px,1.2vh,12px)!important}
+.kick0{margin-bottom:2px}
+.sub0{margin-top:4px;font-size:clamp(15px,min(1.7vw,2.4vh),22px)}
+
+/* ===== home: first screen fits the viewport, folder tabs sit on its bottom edge ===== */
+.home:not(.open){height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.home:not(.open) header{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
+.home:not(.open) .scene,.home:not(.open) .paper,.home:not(.open) .sheet{flex:1;min-height:0;display:flex;flex-direction:column}
+.home:not(.open) .scene{border-bottom:0}
+.home .qotw{flex:1;min-height:0;overflow:hidden;align-content:center;padding-block:clamp(12px,3vh,48px);transition:opacity .3s}
+.home .qotw blockquote{font-size:clamp(26px,min(5vw,7vh),72px)}
+.home .qmark{width:clamp(70px,min(14vw,18vh),190px)}
+.home:not(.open) main{flex:none;padding:0}
+.home:not(.open) .weekline{padding-top:8px}
+.home:not(.open) .stack{padding-top:48px}
+/* collapsed strips: thinner so all tabs fit */
+.stack.collapsed .fold{padding-top:8px;padding-bottom:40px;margin-top:-28px}
+.stack.collapsed .fold:first-child{margin-top:0}
+.stack.collapsed .fold:last-child{padding-bottom:10px}
+.stack.collapsed .ftab{top:-42px}
+.stack.collapsed .fbtn{height:44px}
+/* hover peek: the folder pulls up out of the drawer, files in one row */
+.home:not(.open) .stack.collapsed .fold:hover,.home:not(.open) .stack.collapsed .fold:focus-within{padding-top:18px;padding-bottom:58px}
+.home:not(.open) .stack.collapsed .fold:hover .files,.home:not(.open) .stack.collapsed .fold:focus-within .files{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(240px,270px);overflow-x:auto;padding-bottom:8px}
+.home:not(.open):has(.fold:hover) .qotw{opacity:.12}
+.fwrap{align-items:end}
+.stack.collapsed .fold .file{transform:translateY(40px);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),opacity .3s}
+.stack.collapsed .fold:hover .file,.stack.collapsed .fold:focus-within .file{transform:none;opacity:1}
+/* click: every folder rises into place */
+@keyframes rise{from{transform:translateY(90px);opacity:.3}to{transform:none;opacity:1}}
+.stack.rise .fold{animation:rise .6s cubic-bezier(.2,.9,.3,1.05) both}
+.stack.rise .fold:nth-child(2){animation-delay:.04s}.stack.rise .fold:nth-child(3){animation-delay:.08s}.stack.rise .fold:nth-child(4){animation-delay:.12s}.stack.rise .fold:nth-child(5){animation-delay:.16s}.stack.rise .fold:nth-child(6){animation-delay:.2s}.stack.rise .fold:nth-child(7){animation-delay:.24s}.stack.rise .fold:nth-child(8){animation-delay:.28s}
+@media (prefers-reduced-motion:reduce){.stack.rise .fold{animation:none}.stack.collapsed .fold .file{transform:none}}
+.weekline{display:none!important}
+h1,.h1s{font-size:clamp(30px,min(7.8vw,12vh),112px)!important}
+@media(max-width:700px){.stack.collapsed .fold{padding-bottom:58px}.stack.collapsed .fold:last-child{padding-bottom:12px}}

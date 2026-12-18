@@ -56,8 +56,6 @@ function eventsFold(evs,n){
 }
 
 function renderWeek(items,wk,n){
- $('weekTitle').textContent='This week, '+weekLabel(wk);
- $('next').textContent='Next issue: Monday '+nice(add(wk,7))+', 8:00 UK time';
  const folds=themeFolds(items);folds.push(eventsFold(EVENTS,n));
  const cls=openAll?'':'collapsed';
  $('week').innerHTML=items.length?stack(folds,cls):'<p class="empty">Nothing filed yet this week. The first notes land at 8:00.</p>'+stack([eventsFold(EVENTS,n)],cls);
@@ -92,7 +90,7 @@ function renderArchive(){
  $('weeks').innerHTML=rows.length?stack(themeFolds(rows)):(ARCH.length?'<p class="empty" style="margin-top:30px">Nothing matches. Try removing a filter above.</p>':'');
 }
 
-const setOpen=v=>{openAll=v;const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
+const setOpen=v=>{const was=openAll;openAll=v;document.body.classList.toggle('open',v);if(v&&!was){const st=document.querySelector('#week .stack');st&&st.classList.add('rise');requestAnimationFrame(()=>{const t=$('this-week');t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});setTimeout(()=>st&&st.classList.remove('rise'),900)}const s=document.querySelector('#week .stack');if(s)s.classList.toggle('collapsed',!v);const h=$('hint');if(h)h.textContent=v?'Scroll back up to the masthead to close the folders again.':(matchMedia('(hover:none)').matches?'Tap the folders to open them all.':'Hover over a folder to peek inside, or click to open them all.')};
 let wentDown=false;
 addEventListener('scroll',()=>{if(!$('week'))return;const hb=document.querySelector('header').offsetHeight;if(scrollY>hb)wentDown=true;if(wentDown&&scrollY<40){wentDown=false;setOpen(false)}},{passive:true});
 document.addEventListener('click',e=>{
@@ -109,7 +107,7 @@ $('fSaved').addEventListener('click',()=>{state.saved=!state.saved;renderArchive
 addEventListener('claude:export',e=>e.detail.setRows('#weeks',ARCH.filter(match).map(x=>({Date:x.date,Title:x.title,Summary:x.summary,Theme:x.theme,Region:x.region,Format:x.format,Source:x.source,Link:x.url,Saved:saved.has(x.id)?'Yes':''}))));
 
 /* fit the masthead title to the full width of the screen */
-const fit=()=>{for(const h of document.querySelectorAll('h1,.h1s')){h.style.fontSize='100px';h.style.display='inline-block';const box=h.parentElement,cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);h.style.fontSize=Math.max(28,Math.floor(100*w/h.scrollWidth*.98))+'px'}};
+const fit=()=>{for(const h of document.querySelectorAll('h1,.h1s')){h.style.letterSpacing='0';h.style.fontSize='';h.style.display='inline-block';const box=h.parentElement,cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),n=h.textContent.length,nat=h.scrollWidth;if(nat>w){h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*w/nat*.98)+'px'}else{h.style.letterSpacing=Math.min((w-nat)/n*.97,parseFloat(getComputedStyle(h).fontSize)*.2)+'px'}}};
 fit();(document.fonts?.ready||Promise.resolve()).then(fit);addEventListener('resize',fit);
 let WK='';
 function draw(DATA){
