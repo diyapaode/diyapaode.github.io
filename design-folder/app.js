@@ -109,6 +109,9 @@ $('fReset').addEventListener('click',()=>{state={theme:'',week:'',region:'',form
 
 addEventListener('claude:export',e=>e.detail.setRows('#weeks',ARCH.filter(match).map(x=>({Date:x.date,Title:x.title,Summary:x.summary,Theme:x.theme,Region:x.region,Format:x.format,Source:x.source,Link:x.url,Saved:saved.has(x.id)?'Yes':''}))));
 
+/* fit the masthead title to the full width of the screen */
+const fit=()=>{for(const h of document.querySelectorAll('h1,.h1s')){h.style.fontSize='100px';const box=h.parentElement,cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);h.style.fontSize=Math.max(28,Math.floor(100*w/h.scrollWidth))+'px'}};
+fit();(document.fonts?.ready||Promise.resolve()).then(fit);addEventListener('resize',fit);
 let WK='';
 function draw(DATA){
  const n=now();WK=currentWeek(n);
