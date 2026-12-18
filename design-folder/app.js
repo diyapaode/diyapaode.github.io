@@ -58,19 +58,21 @@ function eventsFold(evs,n){
 let peekT=0,hideT=0;
 function setupPeek(){
  const wk=$('week'),st=wk&&wk.querySelector('.stack');if(!st)return;
- let clip=$('ovclip');if(!clip){clip=document.createElement('div');clip.id='ovclip';clip.className='ovclip';clip.innerHTML='<article class="ov" id="peek"><h3 class="ftab"><span class="fbtn"></span></h3><div class="ovbody"></div></article>';document.body.appendChild(clip)}
+ let clip=$('ovclip');if(!clip){clip=document.createElement('div');clip.id='ovclip';clip.className='ovclip';clip.innerHTML='<article class="ov" id="peek"><h3 class="ftab"><span class="fbtn"></span></h3><button type="button" class="ovx" aria-label="Put the folder back">×</button><div class="ovbody"></div></article>';document.body.appendChild(clip)}
  const pk=$('peek');
- const place=()=>{const r=st.querySelector('.fold').getBoundingClientRect();clip.style.height=Math.max(160,r.top-44)+'px'};
+ const place=()=>{const r=st.querySelector('.fold').getBoundingClientRect(),top=document.querySelector('.dateline').getBoundingClientRect().bottom;clip.style.top=top+'px';clip.style.height=Math.max(160,r.top-44-top)+'px'};
  const show=f=>{if(openAll)return;place();pk.style.setProperty('--c',f.style.getPropertyValue('--c'));pk.style.setProperty('--x',f.style.getPropertyValue('--x'));pk.querySelector('.fbtn').innerHTML=f.querySelector('.fbtn').innerHTML;pk.querySelector('.ovbody').innerHTML=f.querySelector('.fin').innerHTML;
   const fresh=!clip.classList.contains('up');st.querySelectorAll('.fold').forEach(x=>x.classList.toggle('on',x==f));
   if(fresh){clip.classList.add('up')}else{pk.classList.remove('swap');void pk.offsetWidth;pk.classList.add('swap')}};
  const hide=()=>{clip.classList.remove('up');st.querySelectorAll('.fold.on').forEach(x=>x.classList.remove('on'))};
  window.__hidePeek=hide;
  if(matchMedia('(hover:none)').matches)return;
- st.addEventListener('mouseover',e=>{const f=e.target.closest('.fold');if(!f||f.classList.contains('on'))return;clearTimeout(hideT);clearTimeout(peekT);peekT=setTimeout(()=>show(f),clip.classList.contains('up')?160:60)});
- const leave=()=>{clearTimeout(peekT);hideT=setTimeout(hide,280)},stay=()=>{clearTimeout(hideT)};
+ st.addEventListener('mouseover',e=>{const t=e.target.closest('.fbtn');if(!t)return;const f=t.closest('.fold');clearTimeout(hideT);clearTimeout(peekT);if(f.classList.contains('on'))return;peekT=setTimeout(()=>show(f),clip.classList.contains('up')?260:80)});
+ st.addEventListener('mouseout',e=>{if(e.target.closest('.fbtn')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.fbtn')))clearTimeout(peekT)});
+ const leave=e=>{const to=e.relatedTarget;if(to&&(to.closest&&(to.closest('#ovclip')||to.closest('#week .stack'))))return;clearTimeout(peekT);hideT=setTimeout(hide,380)},stay=()=>{clearTimeout(hideT)};
  st.addEventListener('mouseleave',leave);clip.addEventListener('mouseleave',leave);clip.addEventListener('mouseenter',stay);st.addEventListener('mouseenter',stay);
- clip.addEventListener('click',e=>{if(!e.target.closest('a,button'))setOpen(true)});
+ clip.addEventListener('click',e=>{if(e.target.closest('.ovx')){hide();return}if(!e.target.closest('a,button'))setOpen(true)});
+ addEventListener('keydown',e=>{if(e.key=='Escape')hide()});
  addEventListener('resize',()=>clip.classList.contains('up')&&place());
 }
 function renderWeek(items,wk,n){

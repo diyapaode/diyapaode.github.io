@@ -399,3 +399,20 @@ header,header .scene,header .paper,header .sheet,header .minimast{max-width:none
 @media(max-width:600px){.ov .ftab{left:calc(16px + var(--x)*.4%)}}
 @media (prefers-reduced-motion:reduce){.ov{transition:none}.ov.swap .ovbody{animation:none}}
 .stack.collapsed .fold.on>.ftab{visibility:hidden}
+.ovclip:not(.up) .ov{transform:translateY(calc(100% + 140px))}
+.ov.swap .ovbody{animation:ovs2 .28s ease-out both}
+@keyframes ovs2{from{transform:translateY(16px)}to{transform:none}}
+.ov{top:48px}
+.ovx{position:absolute;top:10px;right:max(4vw,16px);width:44px;height:44px;border:2px solid #111;border-radius:50%;background:#fffdf6;font:400 26px/1 Inter,sans-serif;cursor:pointer;color:#111}
+.ovx:hover{background:#111;color:#fff}
+/* the lifted folder's tab stays in place (dimmed) so the pointer never lands on a different tab */
+.stack.collapsed .fold.on>.ftab{visibility:visible!important;opacity:.45}
+/* thicker tabs with bigger hover areas */
+.stack.collapsed .ftab{top:-53px!important}
+.stack.collapsed .fbtn,.ov .fbtn{height:56px!important;font-size:16px!important;padding:0 26px!important}
+.ov .ftab{top:-58px!important}
+.ov{top:60px!important}
+.stack.collapsed .fold,.stack.collapsed .fold:hover,.stack.collapsed .fold:focus-within,.home:not(.open) .stack.collapsed .fold:hover,.home:not(.open) .stack.collapsed .fold:focus-within{padding-bottom:50px!important;margin-top:-26px}
+.stack.collapsed .fold:first-child{margin-top:0}
+.home:not(.open) .stack{padding-top:58px}
+@media(max-width:700px){.stack.collapsed .fold,.stack.collapsed .fold:hover{padding-bottom:62px!important}.stack.collapsed .fbtn{height:50px!important;font-size:14.5px!important;padding:0 16px!important}.stack.collapsed .ftab{top:-48px!important}}
